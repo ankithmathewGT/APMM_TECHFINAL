@@ -2541,12 +2541,20 @@
                 </div>
             </div>
             <div class="lg:col-span-7 fade-up d2">
-                <div class="bg-white rounded-xl border border-black/[0.06] p-6 aspect-video flex items-center justify-center relative overflow-hidden shadow-[0_4px_24px_-4px_rgba(0,0,0,0.08)]">
-                    <div class="absolute inset-0 opacity-[0.04]" style="background-image: linear-gradient(rgba(0,0,0,0.3) 1px, transparent 1px); background-size: 100% 32px;"></div>
-                    <div class="text-center relative z-10">
-                        <div class="font-mono text-[10px] text-[#008B99] mb-3">DASHBOARD PLACEHOLDER</div>
-                        <div class="text-sm text-gray-400">Procurement-to-Pay Analysis</div>
-                    </div>
+                <div class="ci-pip-container relative rounded-xl border border-black/[0.06] overflow-hidden shadow-[0_4px_24px_-4px_rgba(0,0,0,0.08)] bg-white" style="aspect-ratio:16/9;">
+                    <iframe src="assets/dashboards/p2p-dashboard.html" class="w-full h-full border-0" style="pointer-events:none;transform:scale(1);transform-origin:top left;" title="P2P Dashboard Preview"></iframe>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent pointer-events-none"></div>
+                    <button onclick="document.getElementById('ci-fullscreen-modal').style.display='flex'" class="absolute bottom-3 right-3 flex items-center gap-2 bg-[#008B99] hover:bg-[#007080] text-white text-xs font-semibold px-3 py-2 rounded-lg shadow-lg transition-all z-20 cursor-pointer">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg>
+                        Expand Dashboard
+                    </button>
+                </div>
+            </div>
+
+            <div id="ci-fullscreen-modal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.85);align-items:center;justify-content:center;padding:24px;">
+                <div style="position:relative;width:100%;height:100%;max-width:1600px;border-radius:12px;overflow:hidden;background:#f3f4f6;">
+                    <button onclick="this.parentElement.parentElement.style.display='none'" style="position:absolute;top:12px;right:12px;z-index:10;background:#1e293b;color:white;border:none;width:36px;height:36px;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 2px 8px rgba(0,0,0,0.3);">✕</button>
+                    <iframe src="assets/dashboards/p2p-dashboard.html" style="width:100%;height:100%;border:none;" title="P2P Dashboard Full View"></iframe>
                 </div>
             </div>
         </div>
