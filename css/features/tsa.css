@@ -1,0 +1,79 @@
+/* =============================================================================
+   10. FEATURE: TSA — Dots, dashboard, two-step transition
+   Single Responsibility: Only handles TSA slide styling
+   ============================================================================= */
+
+.tsa-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    transition: all 0.8s var(--ease-spring);
+}
+.tsa-dot.flagged { background: var(--brand-amber); box-shadow: 0 0 8px var(--brand-amber); transform: scale(1.5); }
+.tsa-dot.flagged-red { background: var(--brand-orange); box-shadow: 0 0 8px var(--brand-orange); transform: scale(1.5); }
+
+/* TSA slide two-step transition */
+.tsa-slide-content {
+    transition: all 0.8s var(--ease-cinematic);
+}
+.tsa-step2 .tsa-header-area {
+    transition: all 0.8s var(--ease-cinematic);
+}
+.tsa-step2 .tsa-icon-block {
+    transition: all 0.8s var(--ease-cinematic);
+    transform: scale(0.75);
+    transform-origin: left center;
+}
+.tsa-step2 .tsa-text-block {
+    transition: all 0.8s var(--ease-cinematic);
+}
+.tsa-step2 .tsa-text-block h2 {
+    font-size: 1.5rem !important;
+    transition: font-size 0.8s var(--ease-cinematic);
+}
+.tsa-step2 .tsa-text-block p {
+    font-size: 0.75rem;
+    max-height: 0;
+    opacity: 0;
+    margin: 0;
+    overflow: hidden;
+    transition: all 0.6s var(--ease-cinematic);
+}
+.tsa-step2 .tsa-dots-panel {
+    height: 200px !important;
+    transition: height 0.8s var(--ease-cinematic);
+}
+.tsa-dashboard-area {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: all 0.8s var(--ease-cinematic) 0.2s;
+}
+.tsa-step2 .tsa-dashboard-area {
+    max-height: 600px;
+    opacity: 1;
+}
+#tsa-slide.tsa-expanded {
+    justify-content: flex-start;
+    padding-top: 40px;
+}
+.tsa-dash-card {
+    background: white;
+    border: 1px solid rgba(0,0,0,0.06);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px -4px rgba(0,0,0,0.08);
+    transition: all 0.4s var(--ease-spring);
+}
+.tsa-dash-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px -8px rgba(0,0,0,0.15);
+}
+.tsa-dash-card .dash-bar {
+    height: 3px;
+    width: 100%;
+}
+.tsa-dash-mockup {
+    position: relative;
+    background: #f8f9fa;
+    padding: 16px;
+}

@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APMM 2026 — Tools & Tech</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/tokens.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/navigation.css">
+    <link rel="stylesheet" href="../css/slides.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link rel="stylesheet" href="../css/features/techgrid.css">
+    <link rel="stylesheet" href="../css/features/genmobius.css">
+</head>
+<body>
+
+<!-- ==================== SIDEBAR ==================== -->
+<div id="sidebar">
+    <div id="sidebar-header">
+        <div>
+            <div class="font-bold text-sm tracking-tight">APMM 2026</div>
+            <div class="font-mono text-[10px] text-[#008B99] mt-1">27–28 FEB 2026</div>
+        </div>
+        <div id="sidebar-close" class="w-8 h-8 flex items-center justify-center cursor-pointer rounded hover:bg-white/5 text-white/40 hover:text-white transition-all">✕</div>
+    </div>
+    <div id="sidebar-nav"></div>
+</div>
+
+<!-- ==================== TOP BAR ==================== -->
+<div id="topbar">
+    <div class="flex items-center gap-4">
+        <div id="menu-btn"><span></span><span></span><span></span></div>
+        <div class="font-bold text-sm tracking-tight">APMM 2026</div>
+    </div>
+    <div id="current-section" class="font-mono text-[11px] text-[#008B99] tracking-widest"></div>
+    <div id="slide-counter"></div>
+</div>
+
+<!-- ==================== SPOTLIGHT ==================== -->
+<div id="spotlight-overlay">
+    <div id="spotlight-box">
+        <div id="spotlight-header">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span>Go to section…</span>
+            <kbd>ESC</kbd>
+        </div>
+        <div class="spotlight-list" id="spotlight-list"></div>
+    </div>
+</div>
+
+<!-- ==================== SLIDES ==================== -->
+<div id="slide-container">
+
+    <div class="slide slide-light" data-section="2. Tools &amp; Tech" data-label="Tech Stack Overview" id="techgrid-slide">
+        <div class="grid-bg-light"></div>
+        <div class="w-full max-w-[1400px] relative z-10" style="overflow-y:auto;max-height:100%;padding-bottom:20px;">
+            <!-- Header row -->
+            <div class="mb-5 flex items-end justify-between">
+                <div>
+                    <div class="section-label text-[#008B99] mb-3 fade-up">[02 — Tools &amp; Tech]</div>
+                    <h2 class="text-4xl md:text-5xl font-medium tracking-tight leading-[0.9] text-[#0A0A08] fade-up d1">Our Audit <span class="text-gray-300">Tech Stack</span></h2>
+                </div>
+                <!-- Phase legend pill -->
+                <div class="flex items-center gap-3.5 fade-up d2 bg-white/80 backdrop-blur-sm border border-black/[0.06] rounded-full px-5 py-2.5 shadow-sm">
+                    <span class="font-mono text-[8px] text-gray-400 tracking-[0.15em] mr-0.5">PHASE</span>
+                    <div class="flex items-center gap-1.5"><div class="w-[9px] h-[9px] rounded-full bg-[#008B99]"></div><span class="text-[9px] text-gray-600 font-medium">Admin</span></div>
+                    <div class="flex items-center gap-1.5"><div class="w-[9px] h-[9px] rounded-full bg-[#7B5EA7]"></div><span class="text-[9px] text-gray-600 font-medium">Risk</span></div>
+                    <div class="flex items-center gap-1.5"><div class="w-[9px] h-[9px] rounded-full bg-[#C44D30]"></div><span class="text-[9px] text-gray-600 font-medium">Execution</span></div>
+                    <div class="flex items-center gap-1.5"><div class="w-[9px] h-[9px] rounded-full bg-[#E8A020]"></div><span class="text-[9px] text-gray-600 font-medium">Concluding</span></div>
+                    <div class="flex items-center gap-1.5"><div class="w-[9px] h-[9px] rounded-full bg-[#1A3C34]"></div><span class="text-[9px] text-gray-600 font-medium">Reporting</span></div>
+                </div>
+            </div>
+
+            <!-- 3×3 Category Grid -->
+            <div class="grid grid-cols-3 gap-4" id="ts-grid">
+
+                <!-- 1 · Advanced Data Analytics -->
+                <div class="ts-card rounded-xl bg-white border border-black/[0.06] overflow-hidden shadow-[0_1px_8px_-2px_rgba(0,0,0,0.06)]">
+                    <div class="ts-header-bar bg-gradient-to-r from-[#008B99] to-[#00a8b8] px-4 py-2.5 flex items-center gap-2.5">
+                        <svg class="ts-cat-icon" width="15" height="15" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12c0 1.2-4 6-9 6s-9-4.8-9-6c0-1.2 4-6 9-6s9 4.8 9 6z"/><circle cx="12" cy="12" r="3"/></svg>
+                        <span class="text-[11px] font-semibold text-white tracking-wide">Advanced Data Analytics</span>
+                    </div>
+                    <div class="px-5 pt-5 pb-4">
+                        <div class="flex items-start gap-5 min-h-[56px]">
+                            <div class="flex flex-col items-center gap-1.5"><div class="w-11 h-11 rounded-xl bg-[#008B99]/[0.07] border border-[#008B99]/15 flex items-center justify-center text-[#008B99] font-bold text-[10px] shadow-sm">CI</div><span class="text-[9px] text-gray-500 font-medium">CLEARR Insights</span></div>
+                            <div class="flex flex-col items-center gap-1.5"><div class="w-11 h-11 rounded-xl bg-[#7B5EA7]/[0.07] border border-[#7B5EA7]/15 flex items-center justify-center text-[#7B5EA7] font-bold text-[10px] shadow-sm">ID</div><span class="text-[9px] text-gray-500 font-medium">Caseware IDEA</span></div>
+                        </div>
+                        <div class="flex items-center gap-2 mt-5 pt-3.5 border-t border-black/[0.04]">
+                            <div class="phase-dot inactive"></div>
+                            <div class="phase-dot active-p2"></div>
+                            <div class="phase-dot active-p3"></div>
+                            <div class="phase-dot active-p4"></div>
+                            <div class="phase-dot inactive"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2 · Learning & Knowledge Management -->
+                <div class="ts-card rounded-xl bg-white border border-black/[0.06] overflow-hidden shadow-[0_1px_8px_-2px_rgba(0,0,0,0.06)]">
+                    <div class="ts-header-bar bg-gradient-to-r from-[#2563eb] to-[#3b82f6] px-4 py-2.5 flex items-center gap-2.5">
+                        <svg class="ts-cat-icon" width="15" height="15" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                        <span class="text-[11px] font-semibold text-white tracking-wide">Learning &amp; Knowledge Management</span>
+                    </div>
+                    <div class="px-5 pt-5 pb-4">
+                        <div class="flex items-start gap-5 min-h-[56px]">
+                            <div class="flex flex-col items-center gap-1.5"><div class="w-11 h-11 rounded-xl bg-teal-600/[0.07] border border-teal-600/15 flex items-center justify-center text-teal-700 font-bold text-[9px] shadow-sm">WL</div><span class="text-[9px] text-gray-500 font-medium">wcgt Lake</span></div>
+                            <div class="flex flex-col items-center gap-1.5"><div class="w-11 h-11 rounded-xl bg-blue-600/[0.07] border border-blue-600/15 flex items-center justify-center text-blue-700 font-bold text-[10px] shadow-sm">iL</div><span class="text-[9px] text-gray-500 font-medium">iLearn</span></div>
+                        </div>
+                        <div class="flex items-center gap-2 mt-5 pt-3.5 border-t border-black/[0.04]">
+                            <div class="phase-dot active-p1"></div>
+                            <div class="phase-dot active-p2"></div>
+                            <div class="phase-dot active-p3"></div>
+                            <div class="phase-dot active-p4"></div>
+                            <div class="phase-dot active-p5"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3 · Artificial Intelligence -->
+                <div class="ts-card rounded-xl bg-white border border-black/[0.06] overflow-hidden shadow-[0_1px_8px_-2px_rgba(0,0,0,0.06)]">
+                    <div class="ts-header-bar bg-gradient-to-r from-[#C44D30] to-[#e0593c] px-4 py-2.5 flex items-center gap-2.5">
+                        <svg class="ts-cat-icon" width="15" height="15" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="9" cy="10" r="1.5" fill="white" stroke="none"/><circle cx="15" cy="10" r="1.5" fill="white" stroke="none"/><path d="M9 15c0 0 1.5 2 3 2s3-2 3-2"/></svg>
+                        <span class="text-[11px] font-semibold text-white tracking-wide">Artificial Intelligence</span>
+                    </div>
+                    <div class="px-5 pt-5 pb-4">
+                        <div class="flex items-start gap-5 min-h-[56px]">
+                            <div class="flex flex-col items-center gap-1.5"><div class="w-11 h-11 rounded-xl bg-orange-600/[0.07] border border-orange-600/15 flex items-center justify-center text-orange-700 font-bold text-[10px] shadow-sm">SZ</div><span class="text-[9px] text-gray-500 font-medium">SummarAIze</span></div>
+                            <div class="flex flex-col items-center gap-1.5"><div class="w-11 h-11 rounded-xl bg-[#C44D30]/[0.07] border border-[#C44D30]/15 flex items-center justify-center text-[#C44D30] font-bold text-[9px] shadow-sm">GM</div><span class="text-[9px] text-gray-500 font-medium">GenMobius</span></div>
+                        </div>
+                        <div class="flex items-center gap-2 mt-5 pt-3.5 border-t border-black/[0.04]">
+                            <div class="phase-dot inactive"></div>
+                            <div class="phase-dot active-p2"></div>
+                            <div class="phase-dot active-p3"></div>
+                            <div class="phase-dot active-p4"></div>
+                            <div class="phase-dot active-p5"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4 · Client Collaboration -->
+                <div class="ts-card rounded-xl bg-white border border-black/[0.06] overflow-hidden shadow-[0_1px_8px_-2px_rgba(0,0,0,0.06)]">
+                    <div class="ts-header-bar bg-gradient-to-r from-[#7B5EA7] to-[#9575c4] px-4 py-2.5 flex items-center gap-2.5">
+                        <svg class="ts-cat-icon" width="15" height="15" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        <span class="text-[11px] font-semibold text-white tracking-wide">Client Collaboration</span>
+                    </div>
+                    <div class="px-5 pt-5 pb-4">
+                        <div class="flex items-start gap-5 min-h-[56px]">
+                            <div class="flex flex-col items-center gap-1.5"><div class="w-11 h-11 rounded-xl bg-[#7B5EA7]/[0.07] border border-[#7B5EA7]/15 flex items-center justify-center text-[#7B5EA7] font-bold text-[10px] shadow-sm">DV</div><span class="text-[9px] text-gray-500 font-medium">DataVault</span></div>
+                        </div>
+                        <div class="flex items-center gap-2 mt-5 pt-3.5 border-t border-black/[0.04]">
+                            <div class="phase-dot active-p1"></div>
+                            <div class="phase-dot active-p2"></div>
+                            <div class="phase-dot active-p3"></div>
+                            <div class="phase-dot inactive"></div>
+                            <div class="phase-dot inactive"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5 · Audit Documentation Platform -->
+                <div class="ts-card rounded-xl bg-white border border-black/[0.06] overflow-hidden shadow-[0_1px_8px_-2px_rgba(0,0,0,0.06)]">
+                    <div class="ts-header-bar bg-gradient-to-r from-[#1A3C34] to-[#2a5a4e] px-4 py-2.5 flex items-center gap-2.5">
+                        <svg class="ts-cat-icon" width="15" height="15" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                        <span class="text-[11px] font-semibold text-white tracking-wide">Audit Documentation Platform</span>
+                    </div>
+                    <div class="px-5 pt-5 pb-4">
+                        <div class="flex items-start gap-5 min-h-[56px]">
+                            <div class="flex flex-col items-center gap-1.5"><div class="w-11 h-11 rounded-xl bg-emerald-700/[0.07] border border-emerald-700/15 flex items-center justify-center text-emerald-800 font-bold text-[9px] shadow-sm tracking-tight">leap</div><span class="text-[9px] text-gray-500 font-medium">Leap</span></div>
+                        </div>
+                        <div class="flex items-center gap-2 mt-5 pt-3.5 border-t border-black/[0.04]">
+                            <div class="phase-dot active-p1"></div>
+                            <div class="phase-dot active-p2"></div>
+                            <div class="phase-dot active-p3"></div>
+                            <div class="phase-dot active-p4"></div>
+                            <div class="phase-dot active-p5"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6 · Reporting & Monitoring -->
+                <div class="ts-card rounded-xl bg-white border border-black/[0.06] overflow-hidden shadow-[0_1px_8px_-2px_rgba(0,0,0,0.06)]">
+                    <div class="ts-header-bar bg-gradient-to-r from-[#E8A020] to-[#f0b840] px-4 py-2.5 flex items-center gap-2.5">
+                        <svg class="ts-cat-icon" width="15" height="15" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+                        <span class="text-[11px] font-semibold text-white tracking-wide">Reporting &amp; Monitoring</span>
+                    </div>
+                    <div class="px-5 pt-5 pb-4">
+                        <div class="flex items-start gap-5 min-h-[56px]">
+                            <div class="flex flex-col items-center gap-1.5"><div class="w-11 h-11 rounded-xl bg-amber-600/[0.07] border border-amber-600/15 flex items-center justify-center text-amber-700 font-bold text-[10px] shadow-sm">EE</div><span class="text-[9px] text-gray-500 font-medium">Eagle Eye</span></div>
+                            <div class="flex flex-col items-center gap-1.5"><div class="w-11 h-11 rounded-xl bg-sky-600/[0.07] border border-sky-600/15 flex items-center justify-center text-sky-700 font-bold text-[9px] shadow-sm">ID</div><span class="text-[9px] text-gray-500 font-medium text-center leading-tight">Ideagen<br>Disclose</span></div>
+                        </div>
+                        <div class="flex items-center gap-2 mt-5 pt-3.5 border-t border-black/[0.04]">
+                            <div class="phase-dot inactive"></div>
+                            <div class="phase-dot inactive"></div>
+                            <div class="phase-dot inactive"></div>
+                            <div class="phase-dot active-p4"></div>
+                            <div class="phase-dot active-p5"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 7 · Intelligent Automation -->
+                <div class="ts-card rounded-xl bg-white border border-black/[0.06] overflow-hidden shadow-[0_1px_8px_-2px_rgba(0,0,0,0.06)]">
+                    <div class="ts-header-bar bg-gradient-to-r from-[#0f766e] to-[#14b8a6] px-4 py-2.5 flex items-center gap-2.5">
+                        <svg class="ts-cat-icon" width="15" height="15" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                        <span class="text-[11px] font-semibold text-white tracking-wide">Intelligent Automation</span>
+                    </div>
+                    <div class="px-5 pt-5 pb-4">
+                        <div class="flex items-start gap-5 min-h-[56px]">
+                            <div class="flex flex-col items-center gap-1.5"><div class="w-11 h-11 rounded-xl bg-[#1A3C34]/[0.07] border border-[#1A3C34]/15 flex items-center justify-center text-[#1A3C34] font-bold text-[10px] shadow-sm">AS</div><span class="text-[9px] text-gray-500 font-medium">Audit Suite</span></div>
+                            <div class="flex flex-col items-center gap-1.5"><div class="w-11 h-11 rounded-xl bg-[#006064]/[0.07] border border-[#006064]/15 flex items-center justify-center text-[#006064] font-bold text-[10px] shadow-sm">DS</div><span class="text-[9px] text-gray-500 font-medium">DataSnipper</span></div>
+                        </div>
+                        <div class="flex items-center gap-2 mt-5 pt-3.5 border-t border-black/[0.04]">
+                            <div class="phase-dot active-p1"></div>
+                            <div class="phase-dot active-p2"></div>
+                            <div class="phase-dot active-p3"></div>
+                            <div class="phase-dot active-p4"></div>
+                            <div class="phase-dot active-p5"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 8 · Workflow Automation -->
+                <div class="ts-card rounded-xl bg-white border border-black/[0.06] overflow-hidden shadow-[0_1px_8px_-2px_rgba(0,0,0,0.06)]">
+                    <div class="ts-header-bar bg-gradient-to-r from-[#4338ca] to-[#6366f1] px-4 py-2.5 flex items-center gap-2.5">
+                        <svg class="ts-cat-icon" width="15" height="15" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+                        <span class="text-[11px] font-semibold text-white tracking-wide">Workflow Automation</span>
+                    </div>
+                    <div class="px-5 pt-5 pb-4">
+                        <div class="flex items-start gap-4 flex-wrap min-h-[56px]">
+                            <div class="flex flex-col items-center gap-1.5"><div class="w-11 h-11 rounded-xl bg-green-600/[0.07] border border-green-600/15 flex items-center justify-center text-green-700 font-bold text-[8px] shadow-sm">Cf</div><span class="text-[9px] text-gray-500 font-medium">Confirmation</span></div>
+                            <div class="flex flex-col items-center gap-1.5"><div class="w-11 h-11 rounded-xl bg-indigo-600/[0.07] border border-indigo-600/15 flex items-center justify-center text-indigo-700 font-bold text-[10px] shadow-sm">SY</div><span class="text-[9px] text-gray-500 font-medium">Systran</span></div>
+                            <div class="flex flex-col items-center gap-1.5"><div class="w-11 h-11 rounded-xl bg-teal-600/[0.07] border border-teal-600/15 flex items-center justify-center text-teal-700 font-bold text-[10px] shadow-sm">DE</div><span class="text-[9px] text-gray-500 font-medium">DeliverEase</span></div>
+                            <div class="flex flex-col items-center gap-1.5"><div class="w-11 h-11 rounded-xl bg-cyan-600/[0.07] border border-cyan-600/15 flex items-center justify-center text-cyan-700 font-bold text-[10px] shadow-sm">CE</div><span class="text-[9px] text-gray-500 font-medium">ConfirmEase</span></div>
+                        </div>
+                        <div class="flex items-center gap-2 mt-5 pt-3.5 border-t border-black/[0.04]">
+                            <div class="phase-dot inactive"></div>
+                            <div class="phase-dot active-p2"></div>
+                            <div class="phase-dot active-p3"></div>
+                            <div class="phase-dot active-p4"></div>
+                            <div class="phase-dot inactive"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 9 · Research & Compliance -->
+                <div class="ts-card rounded-xl bg-white border border-black/[0.06] overflow-hidden shadow-[0_1px_8px_-2px_rgba(0,0,0,0.06)]">
+                    <div class="ts-header-bar bg-gradient-to-r from-[#9f1239] to-[#e11d48] px-4 py-2.5 flex items-center gap-2.5">
+                        <svg class="ts-cat-icon" width="15" height="15" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        <span class="text-[11px] font-semibold text-white tracking-wide">Research &amp; Compliance</span>
+                    </div>
+                    <div class="px-5 pt-5 pb-4">
+                        <div class="flex items-start gap-5 min-h-[56px]">
+                            <div class="flex flex-col items-center gap-1.5"><div class="w-11 h-11 rounded-xl bg-rose-600/[0.07] border border-rose-600/15 flex items-center justify-center text-rose-700 font-bold text-[10px] shadow-sm">PQ</div><span class="text-[9px] text-gray-500 font-medium">ProwessIQ</span></div>
+                            <div class="flex flex-col items-center gap-1.5"><div class="w-11 h-11 rounded-xl bg-emerald-600/[0.07] border border-emerald-600/15 flex items-center justify-center text-emerald-700 font-bold text-[9px] shadow-sm">CT</div><span class="text-[9px] text-gray-500 font-medium text-center leading-tight">Compliance<br>Tools</span></div>
+                        </div>
+                        <div class="flex items-center gap-2 mt-5 pt-3.5 border-t border-black/[0.04]">
+                            <div class="phase-dot inactive"></div>
+                            <div class="phase-dot active-p2"></div>
+                            <div class="phase-dot active-p3"></div>
+                            <div class="phase-dot active-p4"></div>
+                            <div class="phase-dot inactive"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="slide slide-light" data-section="2. Tools &amp; Tech" data-label="Audit Suite">
+        <div class="grid-bg-light"></div>
+        <div class="max-w-[1400px] w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+            <div class="lg:col-span-5 space-y-6">
+                <div class="flex items-start gap-4 fade-up">
+                    <div class="w-14 h-14 bg-[#1A3C34] rounded-lg shadow-lg flex items-center justify-center text-white font-bold text-xl">AS</div>
+                    <div><h2 class="text-4xl font-bold tracking-tight text-[#1A3C34]">Audit Suite</h2><p class="text-base text-gray-500">The Core Platform</p></div>
+                </div>
+                <p class="text-lg leading-relaxed text-gray-600 fade-up d1">The unified environment for risk assessment, testing, and reporting. Seamlessly integrated for a single source of truth.</p>
+                <div class="flex flex-wrap gap-2 fade-up d2">
+                    <span class="app-card-badge bg-[#1A3C34] text-white">ALL TEAMS</span>
+                    <span class="app-card-badge border border-[#1A3C34] text-[#1A3C34]">PLANNING | EXECUTION</span>
+                </div>
+            </div>
+            <div class="lg:col-span-7 fade-up d2">
+                <div class="video-frame border-4 border-[#1A3C34]/10 aspect-video bg-[#050a0a]">
+                    <div class="browser-bar bg-[#1A3C34]"><div class="dot bg-red-500"></div><div class="dot bg-yellow-500"></div><div class="dot bg-green-500"></div><span class="ml-4 text-[8px] text-white/50 font-mono">auditsuite.internal</span></div>
+                    <div class="w-full h-full bg-[#0f1616] flex items-center justify-center relative">
+                        <div class="w-16 h-16 rounded-full border-2 border-white/20 bg-white/5 flex items-center justify-center"><div class="w-0 h-0 border-t-8 border-t-transparent border-l-[14px] border-l-white border-b-8 border-b-transparent ml-1"></div></div>
+                        <div class="absolute bottom-4 left-4 font-mono text-[9px] text-white/30">FEATURE VIDEO</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide slide-light" data-section="2. Tools &amp; Tech" data-label="GenMobius">
+        <div class="grid-bg-light"></div>
+        <div class="max-w-[1400px] w-full grid grid-cols-1 lg:grid-cols-12 gap-10 items-start relative z-10">
+            <div class="lg:col-span-4 space-y-5">
+                <div class="flex items-start gap-4 fade-up">
+                    <div class="w-14 h-14 bg-[#C44D30] rounded-lg shadow-lg flex items-center justify-center text-white font-bold text-xl">GM</div>
+                    <div><h2 class="text-4xl font-bold tracking-tight text-[#0A0A08]">GenMobius</h2><p class="text-base text-gray-500">AI Assistant for Audit</p></div>
+                </div>
+                <p class="text-sm leading-relaxed text-gray-600 fade-up d1">AI-powered analysis and insight generation — embedded right inside Microsoft Teams. Technical audit Q&amp;A covering Ind AS 115, 109, 36 &amp; 116.</p>
+                <div class="flex flex-wrap gap-2 fade-up d2">
+                    <span class="app-card-badge bg-[#C44D30] text-white">AI-POWERED</span>
+                    <span class="app-card-badge border border-[#C44D30] text-[#C44D30]">IND AS · KAM · SA</span>
+                </div>
+                <div class="fade-up d3">
+                    <div class="font-mono text-[10px] text-[#C44D30] mb-3 uppercase tracking-wider">Select a conversation</div>
+                    <div class="gme-ext-chips" id="gmeChips">
+                        <div class="gme-ext-chip active" data-gme="1">
+                            <div class="gme-ext-chip-dot" style="background:#6264a7;"></div>
+                            <div style="display:flex;flex-direction:column;gap:2px;min-width:0;flex:1;">
+                                <div class="gme-ext-chip-title">SaaS Revenue – Ind AS 115</div>
+                                <div class="gme-ext-chip-date">Yesterday 10:11 PM</div>
+                            </div>
+                        </div>
+                        <div class="gme-ext-chip" data-gme="2">
+                            <div class="gme-ext-chip-dot" style="background:#c4314b;"></div>
+                            <div style="display:flex;flex-direction:column;gap:2px;min-width:0;flex:1;">
+                                <div class="gme-ext-chip-title">EPC Modifications – Ind AS 115</div>
+                                <div class="gme-ext-chip-date">Yesterday 9:30 PM</div>
+                            </div>
+                        </div>
+                        <div class="gme-ext-chip" data-gme="3">
+                            <div class="gme-ext-chip-dot" style="background:#498205;"></div>
+                            <div style="display:flex;flex-direction:column;gap:2px;min-width:0;flex:1;">
+                                <div class="gme-ext-chip-title">ECL Model – Ind AS 109</div>
+                                <div class="gme-ext-chip-date">Feb 24, 8:45 PM</div>
+                            </div>
+                        </div>
+                        <div class="gme-ext-chip" data-gme="4">
+                            <div class="gme-ext-chip-dot" style="background:#e3730f;"></div>
+                            <div style="display:flex;flex-direction:column;gap:2px;min-width:0;flex:1;">
+                                <div class="gme-ext-chip-title">CGU Impairment – Ind AS 36</div>
+                                <div class="gme-ext-chip-date">Feb 23, 6:15 PM</div>
+                            </div>
+                        </div>
+                        <div class="gme-ext-chip" data-gme="5">
+                            <div class="gme-ext-chip-dot" style="background:#0078d4;"></div>
+                            <div style="display:flex;flex-direction:column;gap:2px;min-width:0;flex:1;">
+                                <div class="gme-ext-chip-title">Lease Mods – Ind AS 116</div>
+                                <div class="gme-ext-chip-date">Feb 22, 4:00 PM</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="lg:col-span-8 fade-up d2">
+                <!-- GenMobius Teams UI Embed -->
+                <div class="gm-embed" id="gm-teams-embed">
+                    <!-- Title Bar -->
+                    <div class="gme-title">
+                        <div class="gme-title-logo">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#7b83eb" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="#7b83eb"/></svg>
+                        </div>
+                        <div style="display:flex;flex-direction:column;gap:1px;">
+                            <div class="gme-title-name">GenMobius</div>
+                            <div class="gme-title-sub">AI-Powered Audit &amp; Assurance Assistant</div>
+                        </div>
+                    </div>
+
+                    <!-- Sub-header -->
+                    <div class="gme-subheader">
+                        <div class="gme-subheader-icon">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#7b83eb" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="#7b83eb"/></svg>
+                        </div>
+                        <div class="gme-subheader-name" id="gmeActiveName">SaaS Revenue – Ind AS 115</div>
+                        <div class="gme-subheader-tab">Chat</div>
+                    </div>
+
+                    <!-- Hero Question Overlay -->
+                    <div class="gme-hero-overlay" id="gmeHero">
+                        <div class="gme-hero-tag">Question</div>
+                        <div class="gme-hero-question" id="gmeHeroText"></div>
+                    </div>
+
+                    <!-- Messages -->
+                    <div class="gme-messages" id="gmeMessages">
+                        <!-- Thread 1: SaaS Revenue – Ind AS 115 -->
+                        <div class="gme-thread active" data-gme="1">
+                            <div class="gme-retention">
+                                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+                                <span>Older messages deleted per org retention policy.</span>
+                            </div>
+                            <div class="gme-ts">Yesterday 10:11 PM</div>
+                            <div class="gme-row user">
+                                <div style="display:flex;flex-direction:column;align-items:flex-end;gap:2px;">
+                                    <div class="gme-bubble user-b">Our client is a listed SaaS company offering bundled contracts that include software access, implementation services, and post-implementation support. Contracts are priced as a single package with variable consideration linked to usage thresholds. How should we evaluate the identification of performance obligations, allocation of transaction price, and revenue recognition pattern under <a href="https://www.mca.gov.in/Ministry/pdf/IndAS115.pdf">Ind AS 115</a>, and what audit procedures should we perform to test management's judgments?</div>
+                                </div>
+                            </div>
+                            <div class="gme-row bot">
+                                <div class="gme-avatar gme-avatar-bot">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#7b83eb" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="#7b83eb"/></svg>
+                                </div>
+                                <div style="display:flex;flex-direction:column;gap:2px;">
+                                    <div class="gme-sender">GenMobius <span class="time">10:11 PM</span></div>
+                                    <div class="gme-bubble bot-b">
+                                        The audit procedures for revenue recognition under Ind AS 115 include:
+                                        <ul>
+                                            <li><b>Understanding and Evaluating Controls</b>
+                                                <ul>
+                                                    <li>Obtain an understanding of the revenue and receivable business process.</li>
+                                                    <li>Evaluate design and test operating effectiveness of key <a href="https://www.icai.org/post/guidance-note-on-audit-of-internal-financial-controls">internal financial controls</a> around revenue recognition (e.g., contract approvals, invoice approval, determining variable consideration, estimation of budgeted contract costs, recording of receipts).</li>
+                                                    <li>Reference: <a href="https://www.icai.org/post/kam-compilation">KAM Compilation, Page 48</a>.</li>
+                                                </ul>
+                                            </li>
+                                            <li><b>Substantive Testing</b>
+                                                <ul>
+                                                    <li>Select a sample of continuing and new contracts.</li>
+                                                    <li>Read and analyze contracts; identify distinct <a href="https://www.ifrs.org/issued-standards/list-of-standards/ifrs-15-revenue-from-contracts-with-customers/">performance obligations</a>; compare with management's identification.</li>
+                                                    <li>Consider contract terms to determine the transaction price and elements of variable consideration.</li>
+                                                    <li>Reference: <a href="https://www.icai.org/post/kam-compilation">KAM Compilation, Page 133</a>.</li>
+                                                </ul>
+                                            </li>
+                                            <li><b>Testing Revenue Transactions</b>
+                                                <ul>
+                                                    <li>Test details for a sample of revenue transactions recorded during the year, including cut-off testing around year-end.</li>
+                                                    <li>Agree contract periods to customer agreements to ensure revenue is recognized appropriately over the contract term. This procedure aligns with the requirements of <a href="https://www.icai.org/post/sa-330">SA 330 – The Auditor's Responses to Assessed Risks</a>.</li>
+                                                    <li>Reference: <a href="https://www.icai.org/post/kam-compilation">KAM Compilation, Page 1644</a>.</li>
+                                                </ul>
+                                            </li>
+                                            <li><b>Analytical Procedures</b>
+                                                <ul>
+                                                    <li>Perform <a href="https://www.icai.org/post/sa-520-analytical-procedures">analytical procedures</a> for reasonableness of revenue (e.g., trend analysis by product/service categories and by geography).</li>
+                                                    <li>Reference: <a href="https://www.icai.org/post/kam-compilation">KAM Compilation, Page 1573</a>.</li>
+                                                </ul>
+                                            </li>
+                                            <li><b>Testing Credit Notes</b>
+                                                <ul>
+                                                    <li>Test a sample of credit notes issued during the year and subsequent to year-end to corroborate revenue recognized during the period was appropriate.</li>
+                                                    <li>Reference: <a href="https://www.icai.org/post/kam-compilation">KAM Compilation, Page 601</a>.</li>
+                                                </ul>
+                                            </li>
+                                            <li><b>Evaluating Disclosures</b>
+                                                <ul>
+                                                    <li>Assess appropriateness and adequacy of <a href="https://www.mca.gov.in/Ministry/pdf/IndAS115.pdf">Ind AS 115</a> disclosures in the financial statements.</li>
+                                                    <li>This includes evaluating contract balances, disaggregation of revenue, and significant judgments disclosures.</li>
+                                                    <li>Reference: <a href="https://www.icai.org/post/kam-compilation">KAM Compilation, Page 425</a>.</li>
+                                                </ul>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="gme-fb"><button title="Thumbs Up">👍</button><button title="Thumbs Down">👎</button></div>
+                        </div>
+
+                        <!-- Thread 2: EPC Modifications – Ind AS 115 -->
+                        <div class="gme-thread" data-gme="2">
+                            <div class="gme-ts">Yesterday 9:30 PM</div>
+                            <div class="gme-row user">
+                                <div style="display:flex;flex-direction:column;align-items:flex-end;gap:2px;">
+                                    <div class="gme-bubble user-b">An EPC contractor has multiple long-term infrastructure contracts with significant change orders approved verbally but not formally documented by customers at year-end. Management has recognized revenue including claims and variations. How should we assess whether these modifications meet the criteria under <a href="https://www.mca.gov.in/Ministry/pdf/IndAS115.pdf">Ind AS 115</a>, and what audit evidence would be sufficient to support revenue recognition?</div>
+                                </div>
+                            </div>
+                            <div class="gme-row bot">
+                                <div class="gme-avatar gme-avatar-bot">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#7b83eb" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="#7b83eb"/></svg>
+                                </div>
+                                <div style="display:flex;flex-direction:column;gap:2px;">
+                                    <div class="gme-sender">GenMobius <span class="time">9:31 PM</span></div>
+                                    <div class="gme-bubble bot-b">
+                                        To assess whether the modifications meet the criteria under Ind AS 115 and to gather sufficient audit evidence to support revenue recognition, perform the following:
+
+                                        <b>Evaluation of Contract Modifications under Ind AS 115</b>
+                                        <ul>
+                                            <li><b>Identify contract modifications</b>
+                                                <ul>
+                                                    <li>Determine whether change orders and claims represent modifications to existing contracts.</li>
+                                                    <li>Assess whether modifications create new or change existing enforceable rights and obligations.</li>
+                                                </ul>
+                                            </li>
+                                            <li><b>Determine whether modifications are approved</b>
+                                                <ul>
+                                                    <li>Verify whether modifications have been approved by both parties, even if verbally.</li>
+                                                    <li>Ensure there is a clear understanding between the parties regarding scope and price.</li>
+                                                </ul>
+                                            </li>
+                                            <li><b>Assess the criteria for revenue recognition</b>
+                                                <ul>
+                                                    <li>Evaluate whether the modification adds distinct goods or services.</li>
+                                                    <li>Evaluate whether the price increase reflects the entity's standalone selling prices of the additional goods or services.</li>
+                                                    <li>If not distinct, assess whether the modification should be accounted for as part of the existing contract.</li>
+                                                </ul>
+                                            </li>
+                                        </ul>
+
+                                        <b>Audit Procedures to Test Management's Judgments</b>
+                                        <ul>
+                                            <li><b>Review contract documentation</b>
+                                                <ul>
+                                                    <li>Obtain and review original contracts and any written documentation relating to change orders/claims.</li>
+                                                    <li>Inspect correspondence or other records that support verbal approvals.</li>
+                                                </ul>
+                                            </li>
+                                            <li><b>Evaluate management's judgments</b>
+                                                <ul>
+                                                    <li>Assess the reasonableness of management's judgments on enforceability and approval.</li>
+                                                    <li>Assess whether performance obligations and transaction price allocation are appropriate.</li>
+                                                </ul>
+                                            </li>
+                                            <li><b>Substantive testing</b>
+                                                <ul>
+                                                    <li>Select a sample of contracts with significant change orders/claims.</li>
+                                                    <li>Verify scope and pricing of modifications.</li>
+                                                    <li>Confirm existence/approval with customers where possible.</li>
+                                                </ul>
+                                            </li>
+                                            <li><b>Test revenue recognition</b>
+                                                <ul>
+                                                    <li>Test calculations of revenue recognized from modifications, including variable consideration and constraints.</li>
+                                                    <li>Evaluate whether recognition pattern aligns with satisfaction of performance obligations.</li>
+                                                </ul>
+                                            </li>
+                                            <li><b>Obtain corroborative evidence</b>
+                                                <ul>
+                                                    <li>Customer confirmations or acknowledgments of modifications.</li>
+                                                    <li>Internal evidence (project reports, meeting minutes, internal approvals).</li>
+                                                    <li>Evidence of work performed (progress reports, invoices, payment receipts).</li>
+                                                </ul>
+                                            </li>
+                                            <li><b>Evaluate disclosures</b>
+                                                <ul>
+                                                    <li>Assess adequacy of disclosures relating to contract modifications, claims, and variations.</li>
+                                                </ul>
+                                            </li>
+                                        </ul>
+
+                                        <b>References</b>
+                                        <ul>
+                                            <li><a href="https://www.mca.gov.in/Ministry/pdf/IndAS115.pdf">Ind AS 115</a> – Review requirements and application guidance on contract modifications, performance obligations, and variable consideration.</li>
+                                            <li>Ensure procedures performed and evidence obtained are appropriately documented to support conclusions.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="gme-fb"><button title="Thumbs Up">👍</button><button title="Thumbs Down">👎</button></div>
+                        </div>
+
+                        <!-- Thread 3: ECL Model – Ind AS 109 -->
+                        <div class="gme-thread" data-gme="3">
+                            <div class="gme-ts">Feb 24, 8:45 PM</div>
+                            <div class="gme-row user">
+                                <div style="display:flex;flex-direction:column;align-items:flex-end;gap:2px;">
+                                    <div class="gme-bubble user-b">A mid-sized NBFC has revised its ECL model assumptions this year due to macroeconomic uncertainty, including overlays for specific sectors. What should be our approach to evaluating the reasonableness of staging, PD/LGD assumptions, management overlays, and related disclosures under <a href="https://www.mca.gov.in/Ministry/pdf/IndAS109.pdf">Ind AS 109</a>?</div>
+                                </div>
+                            </div>
+                            <div class="gme-row bot">
+                                <div class="gme-avatar gme-avatar-bot">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#7b83eb" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="#7b83eb"/></svg>
+                                </div>
+                                <div style="display:flex;flex-direction:column;gap:2px;">
+                                    <div class="gme-sender">GenMobius <span class="time">8:46 PM</span></div>
+                                    <div class="gme-bubble bot-b">
+                                        A structured approach to evaluating the revised ECL model under Ind AS 109 includes:
+                                        <ul>
+                                            <li><b>1. Understand the revised assumptions</b>
+                                                <ul>
+                                                    <li>Obtain a detailed understanding of changes to the ECL model and the rationale for revisions due to macroeconomic uncertainty.</li>
+                                                    <li>Identify sectors impacted by overlays and the reasons for overlays.</li>
+                                                </ul>
+                                            </li>
+                                            <li><b>2. Evaluate staging criteria</b>
+                                                <ul>
+                                                    <li>Review staging criteria (Stage 1, Stage 2, Stage 3) per the <a href="https://www.ifrs.org/issued-standards/list-of-standards/ifrs-9-financial-instruments/">three-stage impairment model</a>.</li>
+                                                    <li>Assess consistency with Ind AS 109 and whether staging reflects changes in credit risk appropriately.</li>
+                                                </ul>
+                                            </li>
+                                            <li><b>3. Assess PD/LGD assumptions</b>
+                                                <ul>
+                                                    <li>Evaluate methodologies for PD and LGD estimation, including changes made during the year.</li>
+                                                    <li>Compare revised PD/LGD assumptions to historical data, <a href="https://www.rbi.org.in/Scripts/PublicationsView.aspx">industry benchmarks</a>, and current economic conditions.</li>
+                                                    <li>Assess whether assumptions are forward-looking and incorporate relevant macroeconomic factors.</li>
+                                                </ul>
+                                            </li>
+                                            <li><b>4. Review management overlays</b>
+                                                <ul>
+                                                    <li>Understand basis and rationale for overlays.</li>
+                                                    <li>Assess reasonableness against sector-specific risks and uncertainties.</li>
+                                                    <li>Ensure overlays are documented and supported with analysis and evidence, consistent with <a href="https://www.icai.org/post/sa-540">SA 540 – Auditing Accounting Estimates</a>.</li>
+                                                </ul>
+                                            </li>
+                                            <li><b>5. Evaluate disclosures</b>
+                                                <ul>
+                                                    <li>Review disclosures on model methodology, key assumptions, staging, PD/LGD, overlays, and sensitivities.</li>
+                                                    <li>Assess compliance with <a href="https://www.mca.gov.in/Ministry/pdf/IndAS107.pdf">Ind AS 107</a> and Ind AS 109 and whether disclosures enable users to understand impacts.</li>
+                                                </ul>
+                                            </li>
+                                            <li><b>6. Perform sensitivity analysis</b>
+                                                <ul>
+                                                    <li>Perform sensitivity analysis on key assumptions to assess impact on ECL.</li>
+                                                    <li>Evaluate robustness under alternate scenarios, including adverse conditions.</li>
+                                                </ul>
+                                            </li>
+                                            <li><b>7. Engage with management</b>
+                                                <ul>
+                                                    <li>Discuss revisions with management per <a href="https://www.icai.org/post/sa-260">SA 260</a>; challenge assumptions and overlays where needed and obtain supporting evidence.</li>
+                                                </ul>
+                                            </li>
+                                            <li><b>8. Document your evaluation</b>
+                                                <ul>
+                                                    <li>Document procedures performed, evidence obtained, and conclusions reached per <a href="https://www.icai.org/post/sa-230">SA 230</a>.</li>
+                                                </ul>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="gme-fb"><button title="Thumbs Up">👍</button><button title="Thumbs Down">👎</button></div>
+                        </div>
+
+                        <!-- Thread 4: CGU Impairment – Ind AS 36 -->
+                        <div class="gme-thread" data-gme="4">
+                            <div class="gme-ts">Feb 23, 6:15 PM</div>
+                            <div class="gme-row user">
+                                <div style="display:flex;flex-direction:column;align-items:flex-end;gap:2px;">
+                                    <div class="gme-bubble user-b">A manufacturing company with declining margins has identified a single CGU comprising three plants. Management's value-in-use model assumes revenue growth higher than industry forecasts. How should we evaluate the appropriateness of CGU identification, key assumptions, sensitivity analysis, and involvement of valuation experts under <a href="https://www.mca.gov.in/Ministry/pdf/IndAS36.pdf">Ind AS 36</a>?</div>
+                                </div>
+                            </div>
+                            <div class="gme-row bot">
+                                <div class="gme-avatar gme-avatar-bot">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#7b83eb" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="#7b83eb"/></svg>
+                                </div>
+                                <div style="display:flex;flex-direction:column;gap:2px;">
+                                    <div class="gme-sender">GenMobius <span class="time">6:16 PM</span></div>
+                                    <div class="gme-bubble bot-b">
+                                        To evaluate CGU identification and key assumptions under Ind AS 36, perform the following:
+                                        <ul>
+                                            <li><b>1. Evaluate CGU identification</b>
+                                                <ul>
+                                                    <li>Understand business operations and interdependencies between plants.</li>
+                                                    <li>Assess whether the three plants generate cash inflows largely independent of other assets/groups, consistent with <a href="https://www.mca.gov.in/Ministry/pdf/IndAS36.pdf">Ind AS 36</a> CGU definition.</li>
+                                                    <li>Evaluate whether aggregation aligns with internal reporting and how management monitors operations.</li>
+                                                </ul>
+                                            </li>
+                                            <li><b>2. Assess key assumptions in the value-in-use model</b>
+                                                <ul>
+                                                    <li>Compare revenue growth assumptions to <a href="https://www.ibef.org/industry">industry forecasts</a> and historical performance; challenge optimistic assumptions.</li>
+                                                    <li>Review cost and margin assumptions given declining margins; evaluate realism and consistency with operational plans.</li>
+                                                    <li>Evaluate discount rate for consistency with market rates and CGU-specific risks, per <a href="https://www.mca.gov.in/Ministry/pdf/IndAS36.pdf">Ind AS 36, Appendix A</a>.</li>
+                                                </ul>
+                                            </li>
+                                            <li><b>3. Conduct sensitivity analysis</b>
+                                                <ul>
+                                                    <li>Identify key variables driving valuation (growth, margins, discount rate).</li>
+                                                    <li>Perform sensitivity analysis and consider more conservative scenarios.</li>
+                                                    <li>Document sensitivities and implications for impairment conclusions.</li>
+                                                </ul>
+                                            </li>
+                                            <li><b>4. Involve valuation experts (as needed)</b>
+                                                <ul>
+                                                    <li>Assess whether model complexity and judgment warrant valuation specialist involvement per <a href="https://www.icai.org/post/sa-620">SA 620 – Using the Work of an Auditor's Expert</a>.</li>
+                                                    <li>If engaged, evaluate the expert's competence, capabilities and objectivity.</li>
+                                                    <li>Review expert outputs and how they support (or challenge) management's assumptions.</li>
+                                                </ul>
+                                            </li>
+                                            <li><b>5. Evaluate disclosures</b>
+                                                <ul>
+                                                    <li>Assess disclosures relating to CGU identification, valuation approach, key assumptions, and sensitivities for compliance with <a href="https://www.mca.gov.in/Ministry/pdf/IndAS36.pdf">Ind AS 36, Paragraphs 126–137</a>.</li>
+                                                </ul>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="gme-fb"><button title="Thumbs Up">👍</button><button title="Thumbs Down">👎</button></div>
+                        </div>
+
+                        <!-- Thread 5: Lease Mods – Ind AS 116 -->
+                        <div class="gme-thread" data-gme="5">
+                            <div class="gme-ts">Feb 22, 4:00 PM</div>
+                            <div class="gme-row user">
+                                <div style="display:flex;flex-direction:column;align-items:flex-end;gap:2px;">
+                                    <div class="gme-bubble user-b">A retail client has renegotiated multiple store leases with rent concessions and extension options. Management has concluded no lease modification accounting is required and continues previous accounting treatment. How should we evaluate whether the changes constitute lease modifications under <a href="https://www.mca.gov.in/Ministry/pdf/IndAS116.pdf">Ind AS 116</a>, and what audit procedures should we design?</div>
+                                </div>
+                            </div>
+                            <div class="gme-row bot">
+                                <div class="gme-avatar gme-avatar-bot">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#7b83eb" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="#7b83eb"/></svg>
+                                </div>
+                                <div style="display:flex;flex-direction:column;gap:2px;">
+                                    <div class="gme-sender">GenMobius <span class="time">4:01 PM</span></div>
+                                    <div class="gme-bubble bot-b">
+                                        To evaluate whether renegotiated leases constitute lease modifications under Ind AS 116 and design audit procedures:
+                                        <ul>
+                                            <li><b>1. Understand the lease changes</b>
+                                                <ul>
+                                                    <li>Obtain copies of renegotiated leases and compare with original agreements.</li>
+                                                    <li>Understand the nature of rent concessions and extension options.</li>
+                                                </ul>
+                                            </li>
+                                            <li><b>2. Evaluate lease modification criteria</b>
+                                                <ul>
+                                                    <li>Assess whether changes meet <a href="https://www.mca.gov.in/Ministry/pdf/IndAS116.pdf">Ind AS 116</a> definition of a lease modification (change in scope and/or consideration not in original terms).</li>
+                                                    <li>Evaluate whether changes affect scope (e.g., rights to use) and/or consideration (lease payments), and whether extension options represent new enforceable rights.</li>
+                                                </ul>
+                                            </li>
+                                            <li><b>3. Evaluate management's conclusion</b>
+                                                <ul>
+                                                    <li>Review management's documentation and rationale for concluding no modification accounting is required.</li>
+                                                    <li>Challenge key judgments, including whether concessions/options were contemplated in the original contract. Refer to the <a href="https://www.icai.org/post/guidance-notes">ICAI Guidance Note on Ind AS 116</a>.</li>
+                                                </ul>
+                                            </li>
+                                            <li><b>4. Design and perform audit procedures</b>
+                                                <ul>
+                                                    <li>Inspect original and renegotiated contracts for changes in scope/consideration.</li>
+                                                    <li>Evaluate modification assessment under Ind AS 116 and impact on lease term and payments.</li>
+                                                    <li>Assess accounting applied; recalculate <a href="https://www.ifrs.org/issued-standards/list-of-standards/ifrs-16-leases/">lease liability and ROU asset</a> where modification accounting is required and compare to management's amounts.</li>
+                                                </ul>
+                                            </li>
+                                            <li><b>5. Evaluate disclosures</b>
+                                                <ul>
+                                                    <li>Assess disclosures relating to lease modifications and significant judgments for compliance with Ind AS 116.</li>
+                                                </ul>
+                                            </li>
+                                            <li><b>6. Document and communicate</b>
+                                                <ul>
+                                                    <li>Document work performed and conclusions per <a href="https://www.icai.org/post/sa-230">SA 230</a>, and communicate findings (including any misstatements) to management.</li>
+                                                </ul>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="gme-fb"><button title="Thumbs Up">👍</button><button title="Thumbs Down">👎</button></div>
+                        </div>
+                    </div>
+
+                    <!-- Compose -->
+                    <div class="gme-compose">
+                        <div class="gme-compose-box">
+                            <input class="gme-compose-input" placeholder="Type a message" readonly />
+                            <button title="Attach">＋</button>
+                            <button class="send-b" title="Send">
+                                <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide slide-light" data-section="2. Tools &amp; Tech" data-label="CLEARR Insights">
+        <div class="grid-bg-light"></div>
+        <div class="max-w-[1400px] w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+            <div class="lg:col-span-5 space-y-6">
+                <div class="flex items-start gap-4 fade-up">
+                    <div class="w-14 h-14 bg-[#008B99] rounded-lg shadow-lg flex items-center justify-center text-white font-bold text-xl">CI</div>
+                    <div><h2 class="text-4xl font-bold tracking-tight text-[#0A0A08]">CLEARR Insights</h2><p class="text-base text-gray-500">Audit Intelligence Platform</p></div>
+                </div>
+                <p class="text-lg leading-relaxed text-gray-600 fade-up d1">Data-driven audit intelligence with procurement dashboards, anomaly detection, and population analysis.</p>
+                <div class="flex flex-wrap gap-2 fade-up d2">
+                    <span class="app-card-badge bg-[#008B99] text-white">ALL TEAMS</span>
+                    <span class="app-card-badge border border-[#008B99] text-[#008B99]">PLANNING | EXECUTION</span>
+                </div>
+                <div class="mt-4 p-4 border border-black/10 rounded-lg bg-white fade-up d3">
+                    <div class="font-mono text-[10px] text-[#008B99] mb-2">LIVE WALKTHROUGH</div>
+                    <p class="text-sm text-gray-500">Procurement-to-Pay dashboard — ABC Company Ltd</p>
+                </div>
+            </div>
+            <div class="lg:col-span-7 fade-up d2">
+                <div class="bg-white rounded-xl border border-black/[0.06] p-6 aspect-video flex items-center justify-center relative overflow-hidden shadow-[0_4px_24px_-4px_rgba(0,0,0,0.08)]">
+                    <div class="absolute inset-0 opacity-[0.04]" style="background-image: linear-gradient(rgba(0,0,0,0.3) 1px, transparent 1px); background-size: 100% 32px;"></div>
+                    <div class="text-center relative z-10">
+                        <div class="font-mono text-[10px] text-[#008B99] mb-3">DASHBOARD PLACEHOLDER</div>
+                        <div class="text-sm text-gray-400">Procurement-to-Pay Analysis</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide slide-light" data-section="2. Tools &amp; Tech" data-label="DataSnipper FSS">
+        <div class="grid-bg-light"></div>
+        <div class="max-w-[1400px] w-full text-center relative z-10">
+            <div class="flex items-center justify-center gap-4 mb-6 fade-up">
+                <div class="w-14 h-14 bg-[#006064] rounded-lg shadow-lg flex items-center justify-center text-white font-bold text-xl">DS</div>
+                <div class="text-left"><h2 class="text-4xl font-bold tracking-tight text-[#0A0A08]">DataSnipper FSS</h2><p class="text-base text-gray-500">Financial Statements Suite</p></div>
+            </div>
+            <div class="max-w-2xl mx-auto bg-white border border-black/[0.06] rounded-xl p-12 shadow-[0_4px_24px_-4px_rgba(0,0,0,0.08)] fade-up d1">
+                <div class="font-mono text-[10px] text-[#006064] mb-4">CONTENT PENDING</div>
+                <p class="text-gray-400">Deep dive content and showcase visual to be provided.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide slide-light" data-section="2. Tools &amp; Tech" data-label="SummarAIze">
+        <div class="grid-bg-light"></div>
+        <div class="max-w-[1400px] w-full text-center relative z-10">
+            <div class="flex items-center justify-center gap-4 mb-6 fade-up">
+                <div class="w-14 h-14 bg-[#9A3412] rounded-lg shadow-lg flex items-center justify-center text-white font-bold text-xl">SZ</div>
+                <div class="text-left"><h2 class="text-4xl font-bold tracking-tight text-[#0A0A08]">SummarAIze</h2><p class="text-base text-gray-500">AI Synthesis Engine</p></div>
+            </div>
+            <div class="max-w-2xl mx-auto bg-white border border-black/[0.06] rounded-xl p-12 shadow-[0_4px_24px_-4px_rgba(0,0,0,0.08)] fade-up d1">
+                <div class="font-mono text-[10px] text-[#9A3412] mb-4">CONTENT PENDING</div>
+                <p class="text-gray-400">Deep dive content and showcase visual to be provided.</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- ==================== SECTION NAV ==================== -->
+<div style="position:fixed;bottom:56px;left:0;right:0;z-index:800;background:rgba(5,10,10,0.9);border-top:1px solid rgba(255,255,255,0.05);padding:8px 24px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;">
+            <a href="../index.html" class="nav-btn" style="text-decoration:none;">HOME</a>
+            <a href="intro.html" class="nav-btn" style="text-decoration:none;">INTRO</a>
+            <span class="nav-btn" style="opacity:1;border-color:rgba(0,139,153,0.5);color:#008B99;">TOOLS & TECH</span>
+            <a href="new-launches.html" class="nav-btn" style="text-decoration:none;">NEW LAUNCHES</a>
+            <a href="roadmap.html" class="nav-btn" style="text-decoration:none;">ROADMAP</a>
+            <a href="frictionless.html" class="nav-btn" style="text-decoration:none;">FRICTIONLESS</a>
+            <a href="closing.html" class="nav-btn" style="text-decoration:none;">CLOSING</a>
+</div>
+
+<!-- ==================== BOTTOM NAV ==================== -->
+<div id="bottom-nav">
+    <button class="nav-btn" id="prev-btn" disabled>← PREV</button>
+    <div id="progress-bar" class="flex-1 mx-6 h-1 bg-white/5 rounded-full overflow-hidden"><div id="progress-fill" class="h-full bg-[#008B99] rounded-full transition-all duration-500"></div></div>
+    <button class="nav-btn" id="next-btn">NEXT →</button>
+</div>
+
+<script src="../js/event-bus.js"></script>
+<script src="../js/engine.js"></script>
+<script src="../js/animation-controller.js"></script>
+<script src="../js/substep-manager.js"></script>
+<script src="../js/bootstrap.js"></script>
+<script src="../js/features/spotlight.js"></script>
+<script src="../js/features/genmobius.js"></script>
+
+</body>
+</html>

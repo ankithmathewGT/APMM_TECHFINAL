@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APMM 2026 — Frictionless</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/tokens.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/navigation.css">
+    <link rel="stylesheet" href="../css/slides.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link rel="stylesheet" href="../css/features/ada-packs.css">
+    <link rel="stylesheet" href="../css/features/atb-deck.css">
+    <link rel="stylesheet" href="../css/features/im.css">
+</head>
+<body>
+
+<!-- ==================== SIDEBAR ==================== -->
+<div id="sidebar">
+    <div id="sidebar-header">
+        <div>
+            <div class="font-bold text-sm tracking-tight">APMM 2026</div>
+            <div class="font-mono text-[10px] text-[#008B99] mt-1">27–28 FEB 2026</div>
+        </div>
+        <div id="sidebar-close" class="w-8 h-8 flex items-center justify-center cursor-pointer rounded hover:bg-white/5 text-white/40 hover:text-white transition-all">✕</div>
+    </div>
+    <div id="sidebar-nav"></div>
+</div>
+
+<!-- ==================== TOP BAR ==================== -->
+<div id="topbar">
+    <div class="flex items-center gap-4">
+        <div id="menu-btn"><span></span><span></span><span></span></div>
+        <div class="font-bold text-sm tracking-tight">APMM 2026</div>
+    </div>
+    <div id="current-section" class="font-mono text-[11px] text-[#008B99] tracking-widest"></div>
+    <div id="slide-counter"></div>
+</div>
+
+<!-- ==================== SPOTLIGHT ==================== -->
+<div id="spotlight-overlay">
+    <div id="spotlight-box">
+        <div id="spotlight-header">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span>Go to section…</span>
+            <kbd>ESC</kbd>
+        </div>
+        <div class="spotlight-list" id="spotlight-list"></div>
+    </div>
+</div>
+
+<!-- ==================== SLIDES ==================== -->
+<div id="slide-container">
+
+    <div class="slide slide-light" data-section="7. Frictionless" data-label="Making It Work">
+        <div class="grid-bg-light"></div>
+        <div class="text-center relative z-10">
+            <div class="section-label text-[#008B99] mb-8 fade-up">[07 — Frictionless]</div>
+            <h1 class="text-5xl md:text-7xl font-medium tracking-tight text-[#0A0A08] fade-up d1">Making Technology<br>Frictionless</h1>
+            <p class="text-lg text-gray-400 mt-6 fade-up d2">We've heard you. Things are not going to be the same.</p>
+        </div>
+    </div>
+
+    <div class="slide slide-light" data-section="7. Frictionless" data-label="Data Vault 2.0">
+        <div class="grid-bg-light"></div>
+        <div class="max-w-[1400px] w-full grid grid-cols-12 gap-8 relative z-10">
+            <div class="col-span-4 flex flex-col gap-6 pt-8">
+                <div class="w-14 h-14 rounded-full bg-[#1A3C34] flex items-center justify-center text-white font-bold text-lg fade-up">DV</div>
+                <h2 class="text-4xl font-bold tracking-tight text-[#0A0A08] fade-up d1">Data Vault 2.0</h2>
+                <p class="text-gray-400 fade-up d2">What's new in this release</p>
+                <div class="mt-4 inline-flex self-start rounded-full border border-[#1A3C34] px-4 py-1 text-[#1A3C34] font-mono text-[10px] items-center gap-2 fade-up d3"><span class="w-1.5 h-1.5 rounded-full bg-[#1A3C34]"></span>COMMITMENT: USER-FRIENDLY</div>
+            </div>
+            <div class="col-span-8 fade-up d2">
+                <div class="bg-white shadow-sm rounded-xl p-10 border border-black/5 space-y-5">
+                    <div class="flex items-start gap-3"><div class="w-5 h-5 rounded-full bg-[#1A3C34]/10 flex items-center justify-center text-[#1A3C34] shrink-0"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><span class="text-sm text-gray-700">Redesigned interface — cleaner workflows, fewer clicks</span></div>
+                    <div class="flex items-start gap-3"><div class="w-5 h-5 rounded-full bg-[#1A3C34]/10 flex items-center justify-center text-[#1A3C34] shrink-0"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><span class="text-sm text-gray-700">Faster data ingestion — 3× speed improvement</span></div>
+                    <div class="flex items-start gap-3"><div class="w-5 h-5 rounded-full bg-[#1A3C34]/10 flex items-center justify-center text-[#1A3C34] shrink-0"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><span class="text-sm text-gray-700">Enhanced reporting with one-click export</span></div>
+                    <div class="flex items-start gap-3"><div class="w-5 h-5 rounded-full bg-[#1A3C34]/10 flex items-center justify-center text-[#1A3C34] shrink-0"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><span class="text-sm text-gray-700">Seamless integration with CLEARR Insights</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide slide-light" data-section="7. Frictionless" data-label="ADA Packs" id="ada-slide">
+        <div class="grid-bg-light"></div>
+        <div class="max-w-[1400px] w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center relative z-10">
+            <!-- Left info column -->
+            <div class="lg:col-span-4 flex flex-col gap-6 fade-up">
+                <div class="w-16 h-16 rounded-full bg-[#008B99] flex items-center justify-center text-white font-bold text-xl shadow-lg" style="box-shadow: 0 4px 20px rgba(0,139,153,0.2);">ADA</div>
+                <h2 class="text-5xl font-bold tracking-tight text-[#0A0A08] fade-up d1">ADA Packs</h2>
+                <p class="text-gray-400 text-lg max-w-xs leading-relaxed fade-up d2">Audit Data Analytics — guided by industry, filtered by need.</p>
+                <div class="mt-2 inline-flex self-start rounded-full border border-[#008B99] px-4 py-1 text-[#008B99] font-mono text-[10px] items-center gap-2 fade-up d3"><span class="w-1.5 h-1.5 rounded-full bg-[#008B99]"></span>SMART PACK SELECTOR</div>
+            </div>
+
+            <!-- Right card -->
+            <div class="lg:col-span-8 relative w-full fade-up d2">
+                <div class="bg-[#0A0A08] rounded-xl min-h-[520px] p-8 relative overflow-hidden flex flex-col ada-card-shadow">
+                    <!-- Industry pills -->
+                    <div class="flex gap-2 overflow-x-auto pb-4 border-b border-white/10 ada-scrollbar-hide mb-8" id="ada-pills">
+                        <button class="ada-pill px-4 py-1.5 rounded-full border border-white/20 text-white/60 text-xs font-mono whitespace-nowrap ada-active" data-industry="banking">BANKING</button>
+                        <button class="ada-pill px-4 py-1.5 rounded-full border border-white/20 text-white/60 text-xs font-mono whitespace-nowrap" data-industry="manufacturing">MANUFACTURING</button>
+                        <button class="ada-pill px-4 py-1.5 rounded-full border border-white/20 text-white/60 text-xs font-mono whitespace-nowrap" data-industry="retail">RETAIL</button>
+                        <button class="ada-pill px-4 py-1.5 rounded-full border border-white/20 text-white/60 text-xs font-mono whitespace-nowrap" data-industry="healthcare">HEALTHCARE</button>
+                    </div>
+
+                    <!-- Filters -->
+                    <div class="flex flex-col gap-4" id="ada-filters">
+                        <div class="font-mono text-[9px] text-white/40 tracking-widest mb-1">FILTER YOUR NEEDS</div>
+                        <div class="ada-filter-row flex items-center justify-between py-3 border-b border-white/5">
+                            <span class="text-white/60 text-xs">Procedure Type</span>
+                            <span class="text-[#008B99] text-xs font-mono" id="ada-proc-type">Analytical Review</span>
+                        </div>
+                        <div class="ada-filter-row flex items-center justify-between py-3 border-b border-white/5">
+                            <span class="text-white/60 text-xs">Analytics Category</span>
+                            <span class="text-[#008B99] text-xs font-mono" id="ada-analytics-cat">Anomaly Detection</span>
+                        </div>
+                        <div class="ada-filter-row flex items-center justify-between py-3 border-b border-white/5">
+                            <span class="text-white/60 text-xs">Engagement Phase</span>
+                            <span class="text-[#008B99] text-xs font-mono" id="ada-eng-phase">Planning</span>
+                        </div>
+                    </div>
+
+                    <!-- Recommended packs -->
+                    <div class="mt-auto pt-8">
+                        <div class="font-mono text-[9px] text-[#008B99] tracking-widest mb-4">RECOMMENDED PACKS</div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="ada-results">
+                            <div class="ada-result-card bg-white/5 rounded-lg p-5 border border-white/5 hover:border-[#008B99]/50 transition-colors group/card cursor-pointer">
+                                <div class="flex justify-between items-start mb-2">
+                                    <div class="text-white text-sm font-bold" id="ada-pack1-title">Journal Entry Testing</div>
+                                    <div class="w-2 h-2 rounded-full bg-[#008B99]"></div>
+                                </div>
+                                <div class="text-white/40 text-[11px] leading-relaxed mb-4 min-h-[32px]" id="ada-pack1-desc">Automated high-risk identification logic for general ledger analysis.</div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-[9px] text-white/30 font-mono" id="ada-pack1-ver">v2.4.0</span>
+                                    <button class="text-[#008B99] text-[10px] font-mono border border-[#008B99]/30 rounded px-3 py-1.5 group-hover/card:bg-[#008B99] group-hover/card:text-white transition-all">APPLY</button>
+                                </div>
+                            </div>
+                            <div class="ada-result-card bg-white/5 rounded-lg p-5 border border-white/5 hover:border-[#008B99]/50 transition-colors group/card cursor-pointer">
+                                <div class="flex justify-between items-start mb-2">
+                                    <div class="text-white text-sm font-bold" id="ada-pack2-title">Revenue Analysis</div>
+                                    <div class="w-2 h-2 rounded-full bg-[#008B99]"></div>
+                                </div>
+                                <div class="text-white/40 text-[11px] leading-relaxed mb-4 min-h-[32px]" id="ada-pack2-desc">Month-over-month flux and regression modeling for revenue streams.</div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-[9px] text-white/30 font-mono" id="ada-pack2-ver">v1.1.2</span>
+                                    <button class="text-[#008B99] text-[10px] font-mono border border-[#008B99]/30 rounded px-3 py-1.5 group-hover/card:bg-[#008B99] group-hover/card:text-white transition-all">APPLY</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stepper -->
+                <div class="mt-8 flex justify-between px-4 max-w-lg mx-auto fade-up d3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-5 h-5 rounded-full border border-[#008B99] bg-white text-[#008B99] text-[10px] flex items-center justify-center font-mono font-bold">1</div>
+                        <span class="text-[10px] font-mono text-gray-400 tracking-wider">SELECT INDUSTRY</span>
+                    </div>
+                    <div class="w-16 h-px bg-gray-200 self-center"></div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-5 h-5 rounded-full border border-[#008B99] bg-white text-[#008B99] text-[10px] flex items-center justify-center font-mono font-bold">2</div>
+                        <span class="text-[10px] font-mono text-gray-400 tracking-wider">FILTER NEEDS</span>
+                    </div>
+                    <div class="w-16 h-px bg-gray-200 self-center"></div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-5 h-5 rounded-full border border-[#008B99] bg-white text-[#008B99] text-[10px] flex items-center justify-center font-mono font-bold">3</div>
+                        <span class="text-[10px] font-mono text-gray-400 tracking-wider">GET PACK</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="atb-slide" class="slide slide-light" data-section="7. Frictionless" data-label="Audit Toolbox">
+        <div class="grid-bg-light"></div>
+
+        <!-- Header -->
+        <div class="text-center mb-6 relative z-10 fade-up" id="atb-header">
+            <div class="flex items-center justify-center gap-3 mb-2">
+                <h2 class="text-5xl font-bold text-[#0A0A08]">Audit Toolbox</h2>
+                <span class="bg-[#008B99]/10 text-[#008B99] px-2 py-1 rounded text-[10px] font-mono tracking-wider">[COMING VERY SOON]</span>
+            </div>
+            <p class="text-gray-400 italic text-lg" style="font-family: Georgia, serif;">One place. Everything you need.</p>
+        </div>
+
+        <!-- Card Stack -->
+        <div class="atb-card-stack fade-up d1" id="atb-stack">
+
+            <!-- Card 1: Tools -->
+            <div class="atb-card atb-card-0">
+                <div>
+                    <div class="flex gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+                        <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+                        <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div>
+                    </div>
+                    <div class="text-2xl font-bold mb-2">Tools</div>
+                    <div class="text-white/70 text-sm leading-relaxed">Access all your audit tools in one place. Everything you need, always within reach.</div>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="font-mono text-[10px] tracking-widest opacity-60">01 — TOOLS</span>
+                    <span class="atb-pill">ACCESS</span>
+                </div>
+            </div>
+
+            <!-- Card 2: App Guides -->
+            <div class="atb-card atb-card-1">
+                <div>
+                    <div class="space-y-3 mb-6">
+                        <div class="flex items-center gap-3 bg-white/10 rounded-lg px-3 py-2">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                            <span class="text-xs font-medium">Features &amp; How-To Videos</span>
+                        </div>
+                        <div class="flex items-center gap-3 bg-white/10 rounded-lg px-3 py-2">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                            <span class="text-xs font-medium">Who to Contact</span>
+                        </div>
+                    </div>
+                    <div class="text-2xl font-bold mb-2">App Guides</div>
+                    <div class="text-white/70 text-sm">Features, contacts &amp; how-to videos — all the help you need.</div>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="font-mono text-[10px] tracking-widest opacity-60">02 — GUIDES</span>
+                    <span class="atb-pill">RESOURCES</span>
+                </div>
+            </div>
+
+            <!-- Card 3: Agent -->
+            <div class="atb-card atb-card-2">
+                <div>
+                    <div class="bg-black/10 rounded-xl p-4 mb-6 border border-white/10">
+                        <div class="text-[10px] font-mono mb-2 text-white/50 tracking-widest">AGENT QUERY</div>
+                        <div class="text-sm font-medium mb-3">"I want to run a check before archival"</div>
+                        <div class="flex items-center gap-2 bg-white/15 rounded-lg px-3 py-2">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
+                            <span class="text-xs font-semibold">Agent suggests: X-Ray</span>
+                        </div>
+                    </div>
+                    <div class="text-2xl font-bold mb-2">Agent</div>
+                    <div class="text-white/70 text-sm">Smart querying that surfaces the right tool for the job.</div>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="font-mono text-[10px] tracking-widest opacity-60">03 — AGENT</span>
+                    <span class="atb-pill">SMART QUERY</span>
+                </div>
+            </div>
+
+            <!-- Card 4: Feedback -->
+            <div class="atb-card atb-card-3">
+                <div>
+                    <div class="mb-6">
+                        <div class="text-[10px] font-mono mb-3 text-white/50 tracking-widest">APP-SPECIFIC FEEDBACK</div>
+                        <div class="relative w-full mb-3">
+                            <div class="w-full h-12 bg-white/10 border border-white/20 rounded-lg flex items-center px-4 text-xs text-white/40">Share your experience with this tool...</div>
+                            <div class="absolute right-1 top-1 h-10 px-4 bg-white text-[#C44D30] text-[10px] font-bold rounded-md flex items-center">SEND</div>
+                        </div>
+                        <div class="flex gap-2">
+                            <div class="flex-1 h-8 bg-white/10 border border-white/10 rounded-md flex items-center justify-center text-[10px] font-medium">👍 Helpful</div>
+                            <div class="flex-1 h-8 bg-white/10 border border-white/10 rounded-md flex items-center justify-center text-[10px] font-medium">🐛 Bug</div>
+                            <div class="flex-1 h-8 bg-white/10 border border-white/10 rounded-md flex items-center justify-center text-[10px] font-medium">💡 Idea</div>
+                        </div>
+                    </div>
+                    <div class="text-2xl font-bold mb-2">Feedback</div>
+                    <div class="text-white/70 text-sm">Give app-specific feedback and help us improve your experience.</div>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="font-mono text-[10px] tracking-widest opacity-60">04 — FEEDBACK</span>
+                    <span class="atb-pill">YOUR VOICE</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dot Nav -->
+        <div class="atb-dots fade-up d2" id="atb-dots">
+            <div class="atb-dot" id="atb-dot-0" style="width:24px; background:#374151;"></div>
+            <div class="atb-dot" id="atb-dot-1" style="width:8px; background:#D1D5DB;"></div>
+            <div class="atb-dot" id="atb-dot-2" style="width:8px; background:#D1D5DB;"></div>
+            <div class="atb-dot" id="atb-dot-3" style="width:8px; background:#D1D5DB;"></div>
+        </div>
+
+        <!-- Key hint -->
+        <div class="atb-key-hint fade-up d3" id="atb-key-hint">
+            <kbd>←</kbd> <span>PREV</span>
+            <span style="margin:0 4px; color:#D1D5DB;">|</span>
+            <span>NEXT</span> <kbd>→</kbd>
+        </div>
+
+        <!-- Summary Overlay -->
+        <div id="atb-summary">
+            <button id="atb-summary-close">✕</button>
+            <div class="atb-sum-card" style="background: var(--brand-green);" id="atb-sc-0">
+                <div class="atb-shimmer-line"></div><div class="atb-sum-shine"></div>
+                <div class="atb-sum-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+                <div class="atb-sum-num">01 — TOOLS</div>
+                <div class="atb-sum-title">Tools</div>
+                <div class="atb-sum-desc">Access all your audit tools in one place. Everything you need, always within reach.</div>
+                <span class="atb-sum-pill">ACCESS</span>
+            </div>
+            <div class="atb-sum-card" style="background: var(--brand-teal);" id="atb-sc-1">
+                <div class="atb-shimmer-line"></div><div class="atb-sum-shine"></div>
+                <div class="atb-sum-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+                <div class="atb-sum-num">02 — GUIDES</div>
+                <div class="atb-sum-title">App Guides</div>
+                <div class="atb-sum-desc">Features, contacts &amp; how-to videos — all the help you need.</div>
+                <span class="atb-sum-pill">RESOURCES</span>
+            </div>
+            <div class="atb-sum-card" style="background: var(--brand-amber);" id="atb-sc-2">
+                <div class="atb-shimmer-line"></div><div class="atb-sum-shine"></div>
+                <div class="atb-sum-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg></div>
+                <div class="atb-sum-num">03 — AGENT</div>
+                <div class="atb-sum-title">Agent</div>
+                <div class="atb-sum-desc">Smart querying that surfaces the right tool for the job.</div>
+                <span class="atb-sum-pill">SMART QUERY</span>
+            </div>
+            <div class="atb-sum-card" style="background: var(--brand-orange);" id="atb-sc-3">
+                <div class="atb-shimmer-line"></div><div class="atb-sum-shine"></div>
+                <div class="atb-sum-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+                <div class="atb-sum-num">04 — FEEDBACK</div>
+                <div class="atb-sum-title">Feedback</div>
+                <div class="atb-sum-desc">Give app-specific feedback and help us improve your experience.</div>
+                <span class="atb-sum-pill">YOUR VOICE</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="im-slide" class="slide slide-light" data-section="7. Frictionless" data-label="Team of the Future">
+        <div class="grid-bg-light"></div>
+        <div class="max-w-[1100px] w-full text-center relative z-10">
+            <div class="section-label text-[#008B99] mb-4 fade-up">[07 — FRICTIONLESS]</div>
+            <h2 class="text-4xl md:text-5xl font-bold text-[#0A0A08] mb-16 fade-up d1">Team of the Future</h2>
+
+            <!-- Splitting cards container -->
+            <div class="relative" style="height:420px;" id="totf-stage">
+
+                <!-- Left card: People + Agents -->
+                <div id="totf-left" class="absolute rounded-2xl overflow-hidden shadow-2xl border border-black/[0.06]" style="width:46%;height:100%;left:2%;top:0;transition:all 1s cubic-bezier(0.19,1,0.22,1);opacity:0;transform:translateX(56%) scale(0.95);">
+                    <div class="w-full h-full bg-gradient-to-br from-[#E8A020] to-[#C44D30] p-8 flex flex-col justify-between text-white relative">
+                        <div class="absolute inset-0 opacity-10" style="background-image:radial-gradient(circle at 30% 20%, white 0%, transparent 60%);"></div>
+                        <div class="relative z-10">
+                            <div class="font-mono text-[10px] tracking-[0.15em] text-white/60 mb-4">THE HUMAN SIDE</div>
+                            <h3 class="text-3xl font-bold mb-6">People<br>+ Agents</h3>
+                        </div>
+                        <div class="relative z-10 grid grid-cols-3 gap-3">
+                            <div class="flex flex-col items-center gap-2">
+                                <div class="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center">
+                                    <svg width="20" height="20" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                                </div>
+                                <span class="text-[9px] font-medium text-white/70">Seniors</span>
+                            </div>
+                            <div class="flex flex-col items-center gap-2">
+                                <div class="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center">
+                                    <svg width="20" height="20" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+                                </div>
+                                <span class="text-[9px] font-medium text-white/70">Managers</span>
+                            </div>
+                            <div class="flex flex-col items-center gap-2">
+                                <div class="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center">
+                                    <svg width="20" height="20" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+                                </div>
+                                <span class="text-[9px] font-medium text-white/70">AI Agents</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right card: Tools -->
+                <div id="totf-right" class="absolute rounded-2xl overflow-hidden shadow-2xl border border-black/[0.06]" style="width:46%;height:100%;right:2%;top:0;transition:all 1s cubic-bezier(0.19,1,0.22,1);opacity:0;transform:translateX(-56%) scale(0.95);">
+                    <div class="w-full h-full bg-gradient-to-br from-[#1A3C34] to-[#008B99] p-8 flex flex-col justify-between text-white relative">
+                        <div class="absolute inset-0 opacity-10" style="background-image:radial-gradient(circle at 70% 20%, white 0%, transparent 60%);"></div>
+                        <div class="relative z-10">
+                            <div class="font-mono text-[10px] tracking-[0.15em] text-white/60 mb-4">THE TECH SIDE</div>
+                            <h3 class="text-3xl font-bold mb-6">Tools</h3>
+                        </div>
+                        <div class="relative z-10 grid grid-cols-3 gap-3">
+                            <div class="flex flex-col items-center gap-2">
+                                <div class="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center font-mono text-[11px] font-bold">AS</div>
+                                <span class="text-[9px] font-medium text-white/70">Audit Suite</span>
+                            </div>
+                            <div class="flex flex-col items-center gap-2">
+                                <div class="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center font-mono text-[11px] font-bold">CI</div>
+                                <span class="text-[9px] font-medium text-white/70">CLEARR</span>
+                            </div>
+                            <div class="flex flex-col items-center gap-2">
+                                <div class="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center font-mono text-[11px] font-bold">DV</div>
+                                <span class="text-[9px] font-medium text-white/70">Data Vault</span>
+                            </div>
+                            <div class="flex flex-col items-center gap-2">
+                                <div class="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center font-mono text-[11px] font-bold">GM</div>
+                                <span class="text-[9px] font-medium text-white/70">GenMobius</span>
+                            </div>
+                            <div class="flex flex-col items-center gap-2">
+                                <div class="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center font-mono text-[11px] font-bold">DS</div>
+                                <span class="text-[9px] font-medium text-white/70">DataSnipper</span>
+                            </div>
+                            <div class="flex flex-col items-center gap-2">
+                                <div class="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center font-mono text-[11px] font-bold">XR</div>
+                                <span class="text-[9px] font-medium text-white/70">X-Ray</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Center reveal: Implementation Managers -->
+                <div id="totf-center" class="absolute inset-0 flex flex-col items-center justify-center z-30 pointer-events-none" style="opacity:0;transform:scale(0.92);transition:all 0.9s cubic-bezier(0.19,1,0.22,1) 0.15s;">
+                    <div class="bg-white rounded-2xl shadow-[0_32px_80px_rgba(0,0,0,0.18)] border border-black/[0.06] px-12 py-10 text-center max-w-[360px]">
+                        <div class="w-16 h-16 rounded-full bg-[#C44D30] flex items-center justify-center mx-auto mb-5 shadow-lg" style="box-shadow:0 6px 24px rgba(196,77,48,0.3);">
+                            <span class="text-white font-bold text-lg font-mono">IM</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-[#0A0A08] mb-2">Implementation<br>Managers</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">The missing link to drive adoption</p>
+                        <div class="mt-5 inline-flex items-center gap-2 bg-[#C44D30]/10 text-[#C44D30] font-mono text-[10px] tracking-wider px-4 py-1.5 rounded-full">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#C44D30] animate-pulse"></span>
+                            CONNECTING PEOPLE TO TOOLS
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- ==================== SECTION NAV ==================== -->
+<div style="position:fixed;bottom:56px;left:0;right:0;z-index:800;background:rgba(5,10,10,0.9);border-top:1px solid rgba(255,255,255,0.05);padding:8px 24px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;">
+            <a href="../index.html" class="nav-btn" style="text-decoration:none;">HOME</a>
+            <a href="intro.html" class="nav-btn" style="text-decoration:none;">INTRO</a>
+            <a href="tools-tech.html" class="nav-btn" style="text-decoration:none;">TOOLS & TECH</a>
+            <a href="new-launches.html" class="nav-btn" style="text-decoration:none;">NEW LAUNCHES</a>
+            <a href="roadmap.html" class="nav-btn" style="text-decoration:none;">ROADMAP</a>
+            <span class="nav-btn" style="opacity:1;border-color:rgba(0,139,153,0.5);color:#008B99;">FRICTIONLESS</span>
+            <a href="closing.html" class="nav-btn" style="text-decoration:none;">CLOSING</a>
+</div>
+
+<!-- ==================== BOTTOM NAV ==================== -->
+<div id="bottom-nav">
+    <button class="nav-btn" id="prev-btn" disabled>← PREV</button>
+    <div id="progress-bar" class="flex-1 mx-6 h-1 bg-white/5 rounded-full overflow-hidden"><div id="progress-fill" class="h-full bg-[#008B99] rounded-full transition-all duration-500"></div></div>
+    <button class="nav-btn" id="next-btn">NEXT →</button>
+</div>
+
+<script src="../js/event-bus.js"></script>
+<script src="../js/engine.js"></script>
+<script src="../js/animation-controller.js"></script>
+<script src="../js/substep-manager.js"></script>
+<script src="../js/bootstrap.js"></script>
+<script src="../js/features/spotlight.js"></script>
+<script src="../js/features/ada-packs.js"></script>
+<script src="../js/features/atb-deck.js"></script>
+
+</body>
+</html>

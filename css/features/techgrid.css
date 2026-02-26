@@ -1,0 +1,41 @@
+/* =============================================================================
+   17. FEATURE: Tech Grid — Card stagger, phase dots
+   Single Responsibility: Only handles tech grid card styling
+   ============================================================================= */
+
+/* ---- Tech Grid stagger animations ---- */
+.ts-card {
+    opacity: 0;
+    transform: translateY(28px) scale(0.97);
+    transition: opacity 0.55s var(--ease-cinematic), transform 0.55s var(--ease-spring);
+}
+.ts-card.ts-show { opacity: 1; transform: translateY(0) scale(1); }
+.ts-card:nth-child(1) { transition-delay: 0.06s; }
+.ts-card:nth-child(2) { transition-delay: 0.12s; }
+.ts-card:nth-child(3) { transition-delay: 0.18s; }
+.ts-card:nth-child(4) { transition-delay: 0.26s; }
+.ts-card:nth-child(5) { transition-delay: 0.32s; }
+.ts-card:nth-child(6) { transition-delay: 0.38s; }
+.ts-card:nth-child(7) { transition-delay: 0.46s; }
+.ts-card:nth-child(8) { transition-delay: 0.52s; }
+.ts-card:nth-child(9) { transition-delay: 0.58s; }
+
+.ts-card:hover { transform: translateY(-4px) scale(1); box-shadow: 0 16px 48px -8px rgba(0,0,0,0.13); }
+
+/* Phase dots — each phase a unique colour */
+.phase-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: default;
+    flex-shrink: 0;
+}
+.phase-dot:hover { transform: scale(1.35); }
+.phase-dot.active-p1 { background: #008B99; box-shadow: inset 0 0 0 1.5px #008B99, 0 0 0 2.5px rgba(0,139,153,0.18); }
+.phase-dot.active-p2 { background: #7B5EA7; box-shadow: inset 0 0 0 1.5px #7B5EA7, 0 0 0 2.5px rgba(123,94,167,0.18); }
+.phase-dot.active-p3 { background: #C44D30; box-shadow: inset 0 0 0 1.5px #C44D30, 0 0 0 2.5px rgba(196,77,48,0.18); }
+.phase-dot.active-p4 { background: #E8A020; box-shadow: inset 0 0 0 1.5px #E8A020, 0 0 0 2.5px rgba(232,160,32,0.18); }
+.phase-dot.active-p5 { background: #1A3C34; box-shadow: inset 0 0 0 1.5px #1A3C34, 0 0 0 2.5px rgba(26,60,52,0.18); }
+.phase-dot.inactive { background: #e8eaed; box-shadow: none; }
+
+.ts-cat-icon { flex-shrink: 0; opacity: 0.9; }
+.ts-header-bar { backdrop-filter: blur(4px); }
