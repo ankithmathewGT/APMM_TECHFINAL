@@ -12,6 +12,8 @@ A static HTML/CSS/JS slide presentation for the APMM 2026 Audit Technology event
 - `js/` — Slide engine and feature modules (engine, bootstrap, animation-controller, substep-manager, event-bus, features/)
 - `build-pages.js` — Build-time utility to extract slides from the monolith HTML into section subpages
 - `Audit_Toolbox_HTML_v10_SOLID_1.html` — Source monolith HTML file used by the build script
+- `assets/logos/` — Tool/app logo images (PNG) used in the tech stack grid and tool slides
+- `assets/videos/` — Feature demo videos (MP4/MOV) for Audit Suite, Control Sight, and X-Ray
 
 ## Tech Stack
 

@@ -1,0 +1,696 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title>ABC Ltd. Procure to Pay Analysis</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17" vid="5"></script>
+    <style vid="6">
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+
+        
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #d1d5db; 
+            border-radius: 3px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #9ca3af; 
+        }
+
+        .chart-grid {
+            background-image: linear-gradient(to right, #e5e7eb 1px, transparent 1px),
+                              linear-gradient(to bottom, #e5e7eb 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+    </style>
+</head>
+<body class="text-slate-800" vid="7">
+
+    
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50" vid="8">
+        <div class="px-6 py-4" vid="9">
+            <div class="flex items-center justify-between mb-4" vid="10">
+                <div class="flex items-center gap-3" vid="11">
+                    <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center shadow-sm border border-slate-200">
+  <img src="data:image/png;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/wAARCABjAM0DAREAAhEBAxEB/8QAHwABAAIDAQEAAwEAAAAAAAAAAAkKBQcIBgMBAgsE/8QAQRAAAAYCAgECAQcHCgcBAAAAAQIDBAUGBwgACRESExQKFRYZITHWFzlXWHSXtyIjOEFWeJWWtdQYNlF2d7PXMv/EAB0BAQABBQEBAQAAAAAAAAAAAAAHAwQFBggBCQL/xABXEQACAgEDAgIEBQ4ICggHAAABAgMEBQAGEQcSEyEIFCIxFTJBUdIWFyM0NlNUYXFykZOVszM1dIGxtNPUJCVVVnN2orXB0UJEdaGjssLVRVJiZIKS8P/aAAwDAQACEQMRAD8Av8caacaacaacaacaacaacaacaacaacaacaacaacaacaacaacaacaacaacaacaacaacaacaacaacaacaa5/2n2HqGqOv+UNgryku6r+Na0vMnjGhyJPJuTVWRj4OCZqKgKaTmZmXjGOSWOU5EBcCuYhypiQcxgMNZ3BmKGHqELNenEQdhysSAF5ZWA45WKJXcjkc9vHI51WrwNZnjhTyMjccn3KPezH8ign+bjVGXIPf92WZPvr99ji5QOOYqTdHJXsd0XHddshWTUoD7KHx1liLFPzEgKRPceOhWRRWXFVRqwYtvbao9VU+kGyKNNEu1prkiKDNctXZoO9j7z2wyQwxpyeFXgkDgM7tyx21MNRRAHRpCB7Tu7Ak/KeFKqBz7hx5fOT5nF/XF9yP6Rbx+4aofgDn7+tp01/BK37Xsf3vXvwXjfvS/rX+np9cX3I/pFvH7hqh+AOPradNfwSt+17H970+C8b96X9a/09Pri+5H9It4/cNUPwBx9bTpr+CVv2vY/venwXjfvS/rX+np9cX3I/pFvH7hqh+AOPradNfwSt+17H970+C8b96X9a/09Pri+5H9It4/cNUPwBx9bTpr+CVv2vY/venwXjfvS/rX+np9cX3I/pFvH7hqh+AOPradNfwSt+17H970+C8b96X9a/09Pri+5H9It4/cNUPwBx9bTpr+CVv2vY/venwXjfvS/rX+np9cX3I/pFvH7hqh+AOPradNfwSt+17H970+C8b96X9a/wBPWNc94fbJS5CNdWfLbtmUVQcIxlsw5SI1lKpNzk95A5D1GMdrNx9RU1zMnSKxAOHoXSOJTBUXpX09spIsGPDnjgvXyVmRoywPDDiw6hvIle5SDx7iOdPgnHMCFi/nWVyRz/8AkR+katw9SvZW07GsLWKbsddiqXmXF0rHQeSa3BrulYB8lMtV3MBbq2m/VcP2kRNfBSTVWLePJBzFSEa4RVfu0F2jhbnfqHshtl5SGKGaS1jL8by0Z5QomUxMqzV5ygCNJF3owdVQSI4IRSGA1zJUDSlUKS0UgJjZh5gg+0jEAAkcg8gDkEeQ89Sv8j7WO0400400400400400400400400400400400400401Dt30/mv9gP2/GP8S6tySOkv3d4f829/UbGsnh/4wg/JL+5k1Vn6Wb/I4TZdhGwFWiod3kLDOlF5tmP5SZjkJJCEsSU1Di2eERcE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eKfw505gxfljaDpIz6piTMzKayNqrc5Vw4jXccRQ8PIx51ilG648UdrHQhbWwROkNrpDp2ik9ERTWU9Z4iwG0zC5zeno5boOC3DHYy2ycjO7QyQhjXmhLAHI4kyMVrXolKm7jXkVZCe1m5aC1qQNw7b6felns1dy7Vlq4LqNiq0aWIpyq2YplUn4JzYjUPbx0zBxjsvHGzReTKvC2aQtc4qytj/NlCrmTcYWaNttLtTBKQh5mMWBVJRM4eFWzlIwFXZSDNYDtZCOeJIPWDxJZo8QRcIqJF7gwmcxW48XUzOFuw38ddiWWvYhblSD5FHU8PHLGwKSxSKskUitHIqupUfOXcW3M1tPM3sBuDH2MZlcdM0FqrYTtZWX4ro3mksMqlZIJ42eKaJklidkZWOw+ZbWE0400400400400400400400400400400400400400400400400400400400400400400401pLYHXnFGz2NJrFOYaw1slXl0zHQUECoy8BKkTUIzn65JgQ68TNMBUMZu6R8kUIZRo8RdMXDlqtrm6tqYPeeHs4PP0kuUrAJU+Sz1ZwpEdqpNwWgsxdxKSLyCCUkV42dG2zZe9tx7Az1Tce2MhJQyFVgGA5etcrllaWler8hLNScKBJG3BBCyRPHMkciVZvc2r6Lc/e2YHmV9T8kTIimPlwhA2Zkmbyb2xEVG9JyzDRxf5xM3rj51sgIlGSjUyLRvFPO9/Rq3TwfEzmxsvY5BHctW7GD5gc8pjs7XhHmp5htIvIM0ShoPof29OfS+2Z3Dwtt9SMFV9oew9yhKw4HPkr5bbdqfzVhxPTkfg+BOxWxbExPk2rZnxrR8r0lZ2vU8gVuLtEEeQaKMH5WEo3Iumi9ZqCYUHbYwnbuSEOqj7yRxQXXQFNY/cmDzNLcOHxucxzSPRylOG7WMsZil8KZAwWSNvNJEPKOASvcp7WZeGPzf3JgMjtXPZfbmWSJMlhb9jH3BDIJoTNXcozRSgDvicAPGxVW7WHeiN3KNhcyusJpxppxppxppxppxppxppxppxppxppxppxppxppxppxppxppxppxppxppxppxppxppxppxpryV3oNGyZXXdRyLTqvfKrIHbqvq1cIKMskE8UaLkctVHUTLtnjFc7Zykm4QMqgYyKyZFUxKchTBYZLF43MVJKGWx9LJ0ZShlp5CrDcqyGNg6GSCwkkTlHVXUsp7WAYcEA6yWJzOXwN2PJYPKZDD5GEOsN/GXLFC5EsiGOQR2askUyB0ZkcK4DIzK3Kkg52JiYuBi42Dg45jDwsMwaRURExbRBhGxcZHt02jGPj2LVNJszZM2qSTdq1bppot0EyJJEKQhShdQQQ1YYa1aGKvXrxRwQQQosUMMMSBIooo0CpHHGiqiIihUUBVAAA1aWbNi5Ynt255rVu1NLYs2bEjzT2LEztJNPNNIWklllkZnkkdmd3YsxJJOshyrqhpxppxppxppxppxppxppxppxppxppxppxppxpr//Z" alt="Clear Insights" class="w-10 h-10 object-contain"/>
+</div>
+                    <h1 class="text-xl font-bold text-slate-900 tracking-tight" vid="16">ABC Ltd. <span class="text-slate-400 font-normal">Procure to Pay Analysis</span></h1>
+                </div>
+                <div class="flex items-center gap-4" vid="18">
+                    <button class="flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-indigo-600 transition-colors" vid="19">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="20"><circle cx="12" cy="12" r="3" vid="21"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" vid="22"></path></svg>
+                        Settings
+                    </button>
+                    <div class="h-8 w-8 rounded-full bg-slate-200 flex items-center justify-center text-sm font-bold text-slate-600 border border-slate-300" vid="23">
+                        JD
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="flex flex-col lg:flex-row gap-4 items-start lg:items-center justify-between bg-slate-50 p-3 rounded-lg border border-slate-200" vid="24">
+                <div class="flex flex-wrap gap-4 items-center w-full lg:w-auto" vid="25">
+                    
+                    <div class="flex items-center gap-2 bg-white px-3 py-2 rounded border border-slate-300 shadow-sm">
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-slate-400">
+   <circle cx="12" cy="10" r="3"></circle>
+   <path d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 7 8 11.7z"></path>
+  </svg>
+  <select class="bg-transparent text-sm text-slate-700 font-medium focus:outline-none cursor-pointer">
+   <option>All Business Segments</option>
+        <option>Wiring Harnesses (largest segment)</option>
+        <option>Vision Systems (mirrors, camera systems)</option>
+        <option>Modules &amp; Polymer Products</option>
+        <option>Integrated Assemblies</option>
+        <option>Elastomers</option>
+        <option>Lighting &amp; Electronics</option>
+        <option>Precision Metals &amp; Modules</option>
+        <option>Technology &amp; Industrial Solutions</option>
+        <option>Aerospace</option>
+        <option>Health &amp; Medical</option>
+        <option>Logistics Solutions</option>
+        <option>Services</option>
+  </select>
+ </div>
+
+ <div class="flex items-center gap-2 bg-white px-3 py-2 rounded border border-slate-300 shadow-sm">
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-slate-400">
+   <path d="M20 7h-9"></path>
+   <path d="M14 17H5"></path>
+   <circle cx="17" cy="17" r="3"></circle>
+   <circle cx="7" cy="7" r="3"></circle>
+  </svg>
+  <select class="bg-transparent text-sm text-slate-700 font-medium focus:outline-none cursor-pointer">
+   <option>All Entities</option>
+   <option>ABC Ltd.-US</option>
+   <option>ABC Ltd.-MX</option>
+   <option>ABC Ltd.-DE</option>
+   <option>ABC Ltd.-CN</option>
+   <option>ABC Ltd.-IN</option>
+  </select>
+ </div>
+
+ <div class="flex items-center gap-2 bg-white px-3 py-2 rounded border border-slate-300 shadow-sm">
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-slate-400">
+   <path d="M3 21h18"></path>
+   <path d="M5 21V7l8-4 8 4v14"></path>
+   <path d="M9 9h1"></path><path d="M9 13h1"></path><path d="M9 17h1"></path>
+   <path d="M14 9h1"></path><path d="M14 13h1"></path><path d="M14 17h1"></path>
+  </svg>
+  <select class="bg-transparent text-sm text-slate-700 font-medium focus:outline-none cursor-pointer">
+   <option>All Plants</option>
+        <option>PLT11</option>
+        <option>PLT03</option>
+        <option>PLT12</option>
+        <option>PLT18</option>
+        <option>PLT01</option>
+        <option>PLT04</option>
+        <option>PLT15</option>
+        <option>PLT14</option>
+        <option>PLT07</option>
+        <option>PLT19</option>
+        <option>PLT09</option>
+        <option>PLT17</option>
+        <option>PLT10</option>
+        <option>PLT16</option>
+        <option>PLT06</option>
+        <option>PLT13</option>
+        <option>PLT02</option>
+        <option>PLT20</option>
+        <option>PLT08</option>
+        <option>PLT05</option>
+  </select>
+ </div>
+
+                    
+                    <div class="flex items-center gap-2 bg-white px-3 py-2 rounded border border-slate-300 shadow-sm w-full sm:w-64" vid="47">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-slate-400" vid="48"><circle cx="11" cy="11" r="8" vid="49"></circle><line x1="21" y1="21" x2="16.65" y2="16.65" vid="50"></line></svg>
+                        <input type="text" placeholder="Search Vendor ID / Name" class="bg-transparent text-sm text-slate-700 w-full focus:outline-none placeholder-slate-400" vid="51">
+                    </div>
+                </div>
+
+                
+                <div class="flex items-center gap-4 border-l border-slate-300 pl-4" vid="52">
+                    <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider" vid="53">Risk Level:</span>
+                    <label class="flex items-center gap-2 cursor-pointer" vid="54">
+                        <input type="checkbox" checked="" class="w-4 h-4 text-red-600 rounded border-slate-300 focus:ring-red-500" vid="55">
+                        <span class="text-sm font-medium text-slate-700" vid="56">High</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer" vid="57">
+                        <input type="checkbox" checked="" class="w-4 h-4 text-orange-500 rounded border-slate-300 focus:ring-orange-500" vid="58">
+                        <span class="text-sm font-medium text-slate-700" vid="59">Medium</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer" vid="60">
+                        <input type="checkbox" class="w-4 h-4 text-yellow-500 rounded border-slate-300 focus:ring-yellow-500" vid="61">
+                        <span class="text-sm font-medium text-slate-700" vid="62">Low</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="p-6 max-w-[1600px] mx-auto space-y-6" vid="63">
+
+        
+        <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4" vid="64">
+            
+            <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100" vid="65">
+                <p class="text-xs font-semibold text-slate-500 uppercase" vid="66">Total Audited Spend</p>
+                <div class="mt-2 flex items-baseline gap-2" vid="67">
+                    <span class="text-2xl font-bold text-slate-900" vid="68">₹61.24B</span>
+                    <span class="text-xs text-emerald-600 font-medium bg-emerald-50 px-1.5 py-0.5 rounded" vid="69">100% Coverage</span>
+                </div>
+                <div class="mt-2 w-full bg-slate-100 rounded-full h-1" vid="70">
+                    <div class="bg-indigo-500 h-1 rounded-full" style="width: 100%" vid="71"></div>
+                </div>
+            </div>
+
+            
+            <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 relative overflow-hidden" vid="72">
+                <div class="absolute right-0 top-0 p-2 opacity-5" vid="73">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="74"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" vid="75"></path></svg>
+                </div>
+                <p class="text-xs font-semibold text-slate-500 uppercase" vid="76">Total Spend at Risk</p>
+                <div class="mt-2 flex items-baseline gap-2" vid="77">
+                    <span class="text-2xl font-bold text-red-600" vid="78">₹305M+</span>
+                    <span class="text-xs text-red-600 font-medium flex items-center" vid="79">
+                        <svg class="w-3 h-3 mr-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" vid="80"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" vid="81"></path></svg>
+                        +12% vs LY
+                    </span>
+                </div>
+                <div class="mt-2 w-full bg-slate-100 rounded-full h-1" vid="82">
+                    <div class="bg-red-500 h-1 rounded-full" style="width: 45%" vid="83"></div>
+                </div>
+            </div>
+
+            
+            <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100" vid="84">
+                <p class="text-xs font-semibold text-slate-500 uppercase" vid="85">Total Flagged Records</p>
+                <div class="mt-2 flex items-baseline gap-2" vid="86">
+                    <span class="text-2xl font-bold text-orange-600" vid="87">1,500+</span>
+                    <span class="text-xs text-slate-400 font-medium" vid="88">Anomalies</span>
+                </div>
+                <div class="mt-2 w-full bg-slate-100 rounded-full h-1" vid="89">
+                    <div class="bg-orange-500 h-1 rounded-full" style="width: 30%" vid="90"></div>
+                </div>
+            </div>
+
+            
+            <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100" vid="91">
+                <p class="text-xs font-semibold text-slate-500 uppercase" vid="92">Risk Exposure Ratio</p>
+                <div class="mt-2 flex items-baseline gap-2" vid="93">
+                    <span class="text-2xl font-bold text-slate-900" vid="94">0.49%</span>
+                    <span class="text-xs text-slate-400" vid="95">of total spend</span>
+                </div>
+                
+                <div class="mt-2 h-6 flex items-end gap-0.5" vid="96">
+                    <div class="w-1 bg-slate-200 h-2" vid="97"></div>
+                    <div class="w-1 bg-slate-200 h-3" vid="98"></div>
+                    <div class="w-1 bg-slate-200 h-2" vid="99"></div>
+                    <div class="w-1 bg-slate-200 h-4" vid="100"></div>
+                    <div class="w-1 bg-slate-300 h-3" vid="101"></div>
+                    <div class="w-1 bg-red-400 h-5" vid="102"></div>
+                    <div class="w-1 bg-red-500 h-6" vid="103"></div>
+                    <div class="w-1 bg-red-400 h-4" vid="104"></div>
+                    <div class="w-1 bg-slate-300 h-3" vid="105"></div>
+                    <div class="w-1 bg-slate-200 h-2" vid="106"></div>
+                </div>
+            </div>
+
+            
+            <div class="bg-red-50 p-4 rounded-xl border border-red-200 flex flex-col justify-center relative shadow-sm" vid="107">
+                <div class="absolute top-2 right-2" vid="108">
+                    <span class="animate-ping absolute inline-flex h-3 w-3 rounded-full bg-red-400 opacity-75" vid="109"></span>
+                    <span class="relative inline-flex rounded-full h-3 w-3 bg-red-500" vid="110"></span>
+                </div>
+                <p class="text-xs font-bold text-red-800 uppercase mb-1 flex items-center gap-1" vid="111">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="112"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" vid="113"></path><line x1="12" y1="9" x2="12" y2="13" vid="114"></line><line x1="12" y1="17" x2="12.01" y2="17" vid="115"></line></svg>
+                    Top Critical Alert
+                </p>
+                <p class="text-sm font-semibold text-red-900 leading-snug" vid="116">
+                    548 records bypassed controls after recent bank changes.
+                </p>
+                <a href="#" class="text-xs text-red-700 underline mt-2 hover:text-red-900" vid="117">View specifics →</a>
+            </div>
+        </section>
+
+        
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6" vid="118">
+
+            
+            <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-6" vid="119">
+                <div class="flex items-center justify-between mb-6" vid="120">
+                    <div vid="121">
+                        <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2" vid="122">
+                            <span class="w-2 h-6 bg-red-500 rounded-full" vid="123"></span>
+                            Fraud &amp; Control Bypass
+                        </h2>
+                        <p class="text-sm text-slate-500" vid="124">Intentional circumvention of system rules</p>
+                    </div>
+                    <button class="text-slate-400 hover:text-slate-600" vid="125">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="126"><circle cx="12" cy="12" r="1" vid="127"></circle><circle cx="12" cy="5" r="1" vid="128"></circle><circle cx="12" cy="19" r="1" vid="129"></circle></svg>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-8" vid="130">
+                    
+                    <div class="flex flex-col items-center" vid="131">
+                        <h3 class="text-sm font-semibold text-slate-700 mb-4" vid="132">Override Concentration</h3>
+                        <div class="relative w-48 h-48" vid="133">
+                            <svg viewBox="0 0 100 100" class="w-full h-full transform -rotate-90" vid="134">
+                                
+                                <circle cx="50" cy="50" r="40" fill="transparent" stroke="#f1f5f9" stroke-width="12" vid="135"></circle>
+                                
+                                <circle cx="50" cy="50" r="40" fill="transparent" stroke="#ef4444" stroke-width="12" stroke-dasharray="88 251.2" stroke-dashoffset="0" vid="136"></circle>
+                                
+                                <circle cx="50" cy="50" r="40" fill="transparent" stroke="#f97316" stroke-width="12" stroke-dasharray="63 251.2" stroke-dashoffset="-88" vid="137"></circle>
+                                
+                                <circle cx="50" cy="50" r="40" fill="transparent" stroke="#cbd5e1" stroke-width="12" stroke-dasharray="100 251.2" stroke-dashoffset="-151" vid="138"></circle>
+                            </svg>
+                            <div class="absolute inset-0 flex items-center justify-center flex-col" vid="139">
+                                <span class="text-2xl font-bold text-slate-800" vid="140">60%</span>
+                                <span class="text-xs text-slate-500" vid="141">Top 2</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 w-full space-y-2" vid="142">
+                            <div class="flex justify-between items-center text-sm" vid="143">
+                                <div class="flex items-center gap-2" vid="144"><span class="w-3 h-3 rounded-full bg-red-500" vid="145"></span> APPR021</div>
+                                <span class="font-bold text-slate-700" vid="146">35%</span>
+                            </div>
+                            <div class="flex justify-between items-center text-sm" vid="147">
+                                <div class="flex items-center gap-2" vid="148"><span class="w-3 h-3 rounded-full bg-orange-500" vid="149"></span> APPR024</div>
+                                <span class="font-bold text-slate-700" vid="150">25%</span>
+                            </div>
+                            <div class="flex justify-between items-center text-sm" vid="151">
+                                <div class="flex items-center gap-2" vid="152"><span class="w-3 h-3 rounded-full bg-slate-300" vid="153"></span> Others</div>
+                                <span class="font-bold text-slate-700" vid="154">40%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+                    <div vid="155">
+                        <h3 class="text-sm font-semibold text-slate-700 mb-4 text-center" vid="156">Risk Intersection Matrix</h3>
+                        <div class="relative pt-6 pl-8" vid="157">
+                            
+                            <div class="absolute left-0 top-1/2 -translate-y-1/2 -rotate-90 text-xs font-bold text-slate-400 whitespace-nowrap -ml-6" vid="158">
+                                Control Override
+                            </div>
+                            
+                            <div class="grid grid-cols-2 gap-1 w-full aspect-square border-l border-b border-slate-300" vid="159">
+                                
+                                <div class="bg-orange-100 p-2 flex flex-col justify-center items-center hover:bg-orange-200 transition-colors cursor-pointer group" vid="160">
+                                    <span class="text-xs text-slate-500 mb-1 group-hover:text-slate-700" vid="161">Mod Risk</span>
+                                    <span class="text-lg font-bold text-orange-600" vid="162">124</span>
+                                </div>
+                                
+                                <div class="bg-red-600 p-2 flex flex-col justify-center items-center shadow-inner relative overflow-hidden group cursor-pointer" vid="163">
+                                    <div class="absolute inset-0 bg-red-700 opacity-0 group-hover:opacity-100 transition-opacity" vid="164"></div>
+                                    <span class="text-xs text-red-100 relative z-10 mb-1 font-bold" vid="165">CRITICAL</span>
+                                    <span class="text-2xl font-bold text-white relative z-10" vid="166">548</span>
+                                    <svg class="absolute bottom-1 right-1 w-4 h-4 text-red-300 opacity-50 z-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" vid="167"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" vid="168"></path></svg>
+                                </div>
+                                
+                                <div class="bg-slate-50 p-2 flex flex-col justify-center items-center hover:bg-slate-100 transition-colors" vid="169">
+                                    <span class="text-xs text-slate-400 mb-1" vid="170">Low Risk</span>
+                                    <span class="text-lg font-bold text-slate-600" vid="171">12k</span>
+                                </div>
+                                
+                                <div class="bg-yellow-100 p-2 flex flex-col justify-center items-center hover:bg-yellow-200 transition-colors cursor-pointer" vid="172">
+                                    <span class="text-xs text-slate-500 mb-1" vid="173">Watch</span>
+                                    <span class="text-lg font-bold text-yellow-700" vid="174">89</span>
+                                </div>
+                            </div>
+                            
+                            
+                            <div class="grid grid-cols-2 text-center mt-2 text-xs font-medium text-slate-500" vid="175">
+                                <div vid="176">No Bank Change</div>
+                                <div vid="177">Bank Changed</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            
+            <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-6" vid="178">
+                <div class="flex items-center justify-between mb-6" vid="179">
+                    <div vid="180">
+                        <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2" vid="181">
+                            <span class="w-2 h-6 bg-orange-500 rounded-full" vid="182"></span>
+                            Duplicate Payment Radar
+                        </h2>
+                        <p class="text-sm text-slate-500" vid="183">System failures and double-billing detection</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-8" vid="184">
+                    
+                    <div vid="185">
+                        <h3 class="text-sm font-semibold text-slate-700 mb-6" vid="186">Detection Gap Analysis</h3>
+                        <div class="flex items-end justify-center h-48 gap-8 px-4 border-b border-slate-200 pb-2" vid="187">
+                            
+                            <div class="flex flex-col items-center w-24 group" vid="188">
+                                <div class="text-xs font-bold text-slate-500 mb-2 opacity-0 group-hover:opacity-100 transition-opacity" vid="189">₹1.2M</div>
+                                <div class="w-full bg-slate-300 rounded-t-md relative hover:bg-slate-400 transition-colors" style="height: 40px;" vid="190"></div>
+                                <span class="text-xs font-medium text-slate-600 mt-2 text-center" vid="191">System<br vid="192">Flagged</span>
+                            </div>
+                            
+                            <div class="flex flex-col items-center w-24 group" vid="193">
+                                <div class="text-xs font-bold text-orange-600 mb-2 opacity-100" vid="194">₹4.8M</div>
+                                <div class="w-full bg-orange-500 rounded-t-md relative hover:bg-orange-600 transition-colors flex items-center justify-center" style="height: 160px;" vid="195">
+                                    <span class="text-white font-bold text-xs" vid="196">+300%</span>
+                                </div>
+                                <span class="text-xs font-medium text-slate-600 mt-2 text-center" vid="197">True<br vid="198">Duplicates</span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-2 text-center" vid="199">Current automated system misses ~75% of duplicates</p>
+                    </div>
+
+                    
+                    <div vid="200">
+                        <h3 class="text-sm font-semibold text-slate-700 mb-2" vid="201">Duplicate Clusters (Time vs Amount)</h3>
+                        <div class="relative h-48 bg-slate-50 rounded border border-slate-200 mt-4 overflow-hidden chart-grid" vid="202">
+                            
+                            <div class="absolute bottom-0 left-0 w-full h-[1px] bg-slate-300" vid="203"></div>
+                            <div class="absolute bottom-0 left-0 w-[1px] h-full bg-slate-300" vid="204"></div>
+                            
+                            
+                            
+                            <div class="absolute bottom-[20%] left-[30%] w-3 h-3 bg-blue-500 rounded-full opacity-60" vid="205"></div>
+                            <div class="absolute bottom-[25%] left-[32%] w-4 h-4 bg-blue-500 rounded-full opacity-60" vid="206"></div>
+                            <div class="absolute bottom-[22%] left-[28%] w-2 h-2 bg-blue-500 rounded-full opacity-60" vid="207"></div>
+
+                            
+                            <div class="absolute bottom-[60%] left-[70%] w-8 h-8 bg-red-500 rounded-full opacity-70 border border-red-600 hover:scale-110 transition-transform cursor-pointer" title="Vendor X: Batch Duplicate" vid="208"></div>
+                            <div class="absolute bottom-[58%] left-[72%] w-6 h-6 bg-red-500 rounded-full opacity-60" vid="209"></div>
+                            <div class="absolute bottom-[62%] left-[68%] w-5 h-5 bg-red-500 rounded-full opacity-60" vid="210"></div>
+                            
+                            
+                            <div class="absolute bottom-[10%] left-[10%] w-2 h-2 bg-slate-400 rounded-full opacity-40" vid="211"></div>
+                            <div class="absolute bottom-[80%] left-[20%] w-1.5 h-1.5 bg-slate-400 rounded-full opacity-40" vid="212"></div>
+                            <div class="absolute bottom-[40%] left-[90%] w-2.5 h-2.5 bg-slate-400 rounded-full opacity-40" vid="213"></div>
+                        </div>
+                        <div class="flex justify-between text-xs text-slate-400 mt-1" vid="214">
+                            <span vid="215">Day 1</span>
+                            <span vid="216">Timeline (30 Days)</span>
+                            <span vid="217">Day 30</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            
+            <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-6" vid="218">
+                <div class="flex items-center justify-between mb-6" vid="219">
+                    <div vid="220">
+                        <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2" vid="221">
+                            <span class="w-2 h-6 bg-yellow-500 rounded-full" vid="222"></span>
+                            Vendor Pricing Integrity
+                        </h2>
+                        <p class="text-sm text-slate-500" vid="223">Unjustified price variance vs market</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-8" vid="224">
+                    
+                    <div vid="225">
+                        <h3 class="text-sm font-semibold text-slate-700 mb-2" vid="226">Price vs Market Index</h3>
+                        <div class="relative h-48 w-full" vid="227">
+                            <svg class="w-full h-full" viewBox="0 0 200 100" preserveAspectRatio="none" vid="228">
+                                
+                                <line x1="0" y1="25" x2="200" y2="25" stroke="#e2e8f0" stroke-width="0.5" vid="229"></line>
+                                <line x1="0" y1="50" x2="200" y2="50" stroke="#e2e8f0" stroke-width="0.5" vid="230"></line>
+                                <line x1="0" y1="75" x2="200" y2="75" stroke="#e2e8f0" stroke-width="0.5" vid="231"></line>
+                                
+                                
+                                <path d="M 120 40 L 140 30 L 160 30 L 180 35 L 180 50 L 160 50 L 140 50 L 120 50 Z" fill="#fee2e2" vid="232"></path>
+
+                                
+                                <path d="M 0 55 Q 50 50, 100 50 T 200 52" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 2" vid="233"></path>
+                                
+                                
+                                <path d="M 0 58 Q 50 55, 100 45 L 120 40 L 140 30 L 160 30 L 180 35 L 200 45" fill="none" stroke="#ef4444" stroke-width="2" vid="234"></path>
+                                
+                                
+                                <text x="5" y="95" font-size="6" fill="#ef4444" font-weight="bold" vid="235">Unit Price</text>
+                                <text x="50" y="95" font-size="6" fill="#94a3b8" vid="236">Market Index</text>
+                            </svg>
+                        </div>
+                    </div>
+
+                    
+                    <div vid="237">
+                        <h3 class="text-sm font-semibold text-slate-700 mb-2" vid="238">Top Variance Offenders</h3>
+                        <div class="overflow-hidden rounded-lg border border-slate-200" vid="239">
+                            <table class="w-full text-left text-sm" vid="240">
+                                <thead class="bg-slate-50 text-slate-500 font-medium border-b border-slate-200" vid="241">
+                                    <tr vid="242">
+                                        <th class="px-3 py-2" vid="243">Vendor</th>
+                                        <th class="px-3 py-2 text-right" vid="244">Impact</th>
+                                        <th class="px-3 py-2 text-right" vid="245">Var %</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100" vid="246">
+                                    <tr vid="247">
+                                        <td class="px-3 py-2 font-medium text-slate-700" vid="248">SteelCo Ltd</td>
+                                        <td class="px-3 py-2 text-right text-red-600" vid="249">₹1.2M</td>
+                                        <td class="px-3 py-2 text-right bg-red-50 text-red-700 font-bold" vid="250">+45%</td>
+                                    </tr>
+                                    <tr vid="251">
+                                        <td class="px-3 py-2 font-medium text-slate-700" vid="252">TechParts Inc</td>
+                                        <td class="px-3 py-2 text-right text-red-600" vid="253">₹850K</td>
+                                        <td class="px-3 py-2 text-right text-red-600" vid="254">+22%</td>
+                                    </tr>
+                                    <tr vid="255">
+                                        <td class="px-3 py-2 font-medium text-slate-700" vid="256">Global Logistics</td>
+                                        <td class="px-3 py-2 text-right text-red-600" vid="257">₹420K</td>
+                                        <td class="px-3 py-2 text-right text-red-600" vid="258">+18%</td>
+                                    </tr>
+                                    <tr vid="259">
+                                        <td class="px-3 py-2 font-medium text-slate-700" vid="260">Office Supply Co</td>
+                                        <td class="px-3 py-2 text-right text-orange-600" vid="261">₹110K</td>
+                                        <td class="px-3 py-2 text-right text-orange-600" vid="262">+12%</td>
+                                    </tr>
+                                    <tr vid="263">
+                                        <td class="px-3 py-2 font-medium text-slate-700" vid="264">ChemSolv</td>
+                                        <td class="px-3 py-2 text-right text-orange-600" vid="265">₹95K</td>
+                                        <td class="px-3 py-2 text-right text-orange-600" vid="266">+8%</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            
+            <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-6" vid="267">
+                <div class="flex items-center justify-between mb-6" vid="268">
+                    <div vid="269">
+                        <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2" vid="270">
+                            <span class="w-2 h-6 bg-blue-500 rounded-full" vid="271"></span>
+                            Structuring &amp; Split Purchases
+                        </h2>
+                        <p class="text-sm text-slate-500" vid="272">Process manipulation detection (Structuring)</p>
+                    </div>
+                </div>
+
+                <div vid="273">
+                    <h3 class="text-sm font-semibold text-slate-700 mb-2" vid="274">Split Purchase Frequency (Just Below Threshold)</h3>
+                    <div class="h-48 w-full flex items-end justify-between gap-1 pt-6 pb-2 px-2 border-b border-slate-200" vid="275">
+                        
+                        <div class="w-full bg-blue-100 rounded-t relative group h-[10%]" vid="276"></div>
+                        <div class="w-full bg-blue-100 rounded-t relative group h-[15%]" vid="277"></div>
+                        <div class="w-full bg-blue-100 rounded-t relative group h-[12%]" vid="278"></div>
+                        <div class="w-full bg-blue-200 rounded-t relative group h-[20%]" vid="279"></div>
+                        <div class="w-full bg-blue-200 rounded-t relative group h-[25%]" vid="280"></div>
+                        
+                        
+                        <div class="w-full bg-red-400 rounded-t relative group h-[85%]" vid="281">
+                            <div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-800 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap" vid="282">
+                                482 transactions
+                            </div>
+                        </div>
+                        <div class="w-full bg-red-500 rounded-t relative group h-[95%]" vid="283">
+                            <div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-800 text-white text-xs px-2 py-1 rounded opacity-100 shadow-lg whitespace-nowrap z-10" vid="284">
+                                ₹4,999 Limit Hit
+                            </div>
+                        </div>
+                        
+                        
+                        <div class="w-full bg-slate-300 rounded-t relative group h-[10%]" vid="285"></div>
+                        <div class="w-full bg-slate-300 rounded-t relative group h-[5%]" vid="286"></div>
+                        <div class="w-full bg-slate-300 rounded-t relative group h-[2%]" vid="287"></div>
+                    </div>
+                    <div class="flex justify-between text-xs text-slate-400 mt-2 font-medium" vid="288">
+                        <span vid="289">₹1,000</span>
+                        <span vid="290">₹2,500</span>
+                        <span class="text-red-600 font-bold" vid="291">₹5,000 Approval Threshold</span>
+                        <span vid="292">₹7,500</span>
+                    </div>
+                </div>
+                <div class="mt-4 bg-blue-50 p-3 rounded-lg border border-blue-100 flex items-start gap-3" vid="293">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-blue-600 mt-0.5" vid="294"><info class="w-5 h-5" vid="295"></info><circle cx="12" cy="12" r="10" vid="296"></circle><line x1="12" y1="16" x2="12" y2="12" vid="297"></line><line x1="12" y1="8" x2="12.01" y2="8" vid="298"></line></svg>
+                    <div vid="299">
+                        <h4 class="text-sm font-bold text-blue-900" vid="300">Insight</h4>
+                        <p class="text-sm text-blue-800" vid="301">High concentration of transactions between ₹4,800 and ₹4,999 indicates potential structuring to evade manager approval.</p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        
+        <section class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden" vid="302">
+            <div class="p-6 border-b border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4" vid="303">
+                <div vid="304">
+                    <h2 class="text-lg font-bold text-slate-900" vid="305">Investigative Drill-Down</h2>
+                    <p class="text-sm text-slate-500" vid="306">Detailed records based on active filters</p>
+                </div>
+                <div class="flex items-center gap-3" vid="307">
+                    <button class="flex items-center gap-2 px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors" vid="308">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="309"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" vid="310"></path><polyline points="7 10 12 15 17 10" vid="311"></polyline><line x1="12" y1="15" x2="12" y2="3" vid="312"></line></svg>
+                        Export to Excel
+                    </button>
+                    <button class="flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 transition-colors shadow-sm" vid="313">
+                        Create Case
+                    </button>
+                </div>
+            </div>
+            
+            <div class="overflow-x-auto custom-scrollbar" vid="314">
+                <table class="w-full text-left border-collapse" vid="315">
+                    <thead vid="316">
+                        <tr class="bg-slate-50 text-xs uppercase tracking-wider text-slate-500 font-semibold border-b border-slate-200" vid="317">
+                            <th class="px-6 py-4" vid="318">Record ID</th>
+                            <th class="px-6 py-4" vid="319">Vendor</th>
+                            <th class="px-6 py-4" vid="320">Invoice #</th>
+                            <th class="px-6 py-4 text-right" vid="321">Amount</th>
+                            <th class="px-6 py-4" vid="322">Created By</th>
+                            <th class="px-6 py-4" vid="323">Approved By</th>
+                            <th class="px-6 py-4" vid="324">Risk Flags</th>
+                            <th class="px-6 py-4 text-center" vid="325">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-sm" vid="326">
+                        
+                        <tr class="hover:bg-red-50/30 transition-colors group" vid="327">
+                            <td class="px-6 py-4 font-mono text-slate-500" vid="328">REC-9281</td>
+                            <td class="px-6 py-4 font-medium text-slate-900" vid="329">SteelCo Ltd <span class="text-xs text-slate-400 block" vid="330">ID: V-4022</span></td>
+                            <td class="px-6 py-4 text-slate-600" vid="331">INV-2023-001</td>
+                            <td class="px-6 py-4 text-right font-bold text-slate-900" vid="332">₹45,200.00</td>
+                            <td class="px-6 py-4 text-slate-600" vid="333">Arun S</td>
+                            <td class="px-6 py-4 text-slate-600" vid="334"><span class="bg-red-100 text-red-700 px-2 py-0.5 rounded text-xs font-bold" vid="335">APPR021</span></td>
+                            <td class="px-6 py-4" vid="336">
+                                <div class="flex gap-2" vid="337">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800 border border-red-200" vid="338">
+                                        Override
+                                    </span>
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-orange-100 text-orange-800 border border-orange-200" vid="339">
+                                        Bank Change
+                                    </span>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 text-center" vid="340">
+                                <button class="text-indigo-600 hover:text-indigo-900 font-medium" vid="341">Review</button>
+                            </td>
+                        </tr>
+
+                        
+                        <tr class="hover:bg-slate-50 transition-colors" vid="342">
+                            <td class="px-6 py-4 font-mono text-slate-500" vid="343">REC-9282</td>
+                            <td class="px-6 py-4 font-medium text-slate-900" vid="344">Office Supply Co <span class="text-xs text-slate-400 block" vid="345">ID: V-1045</span></td>
+                            <td class="px-6 py-4 text-slate-600" vid="346">OS-9921</td>
+                            <td class="px-6 py-4 text-right font-bold text-slate-900" vid="347">₹4,995.00</td>
+                            <td class="px-6 py-4 text-slate-600" vid="348">Raj M.</td>
+                            <td class="px-6 py-4 text-slate-600" vid="349">Auto-Approve</td>
+                            <td class="px-6 py-4" vid="350">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800 border border-blue-200" vid="351">
+                                    Split Purchase
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 text-center" vid="352">
+                                <button class="text-indigo-600 hover:text-indigo-900 font-medium" vid="353">Review</button>
+                            </td>
+                        </tr>
+
+                        
+                        <tr class="hover:bg-red-50/30 transition-colors" vid="354">
+                            <td class="px-6 py-4 font-mono text-slate-500" vid="355">REC-9283</td>
+                            <td class="px-6 py-4 font-medium text-slate-900" vid="356">TechParts Inc <span class="text-xs text-slate-400 block" vid="357">ID: V-3301</span></td>
+                            <td class="px-6 py-4 text-slate-600" vid="358">TP-88821</td>
+                            <td class="px-6 py-4 text-right font-bold text-slate-900" vid="359">₹12,450.00</td>
+                            <td class="px-6 py-4 text-slate-600" vid="360">Nikhil S.</td>
+                            <td class="px-6 py-4 text-slate-600" vid="361">APPR024</td>
+                            <td class="px-6 py-4" vid="362">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-100 text-purple-800 border border-purple-200" vid="363">
+                                    Duplicate
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 text-center" vid="364">
+                                <button class="text-indigo-600 hover:text-indigo-900 font-medium" vid="365">Review</button>
+                            </td>
+                        </tr>
+
+                        
+                        <tr class="hover:bg-slate-50 transition-colors" vid="366">
+                            <td class="px-6 py-4 font-mono text-slate-500" vid="367">REC-9284</td>
+                            <td class="px-6 py-4 font-medium text-slate-900" vid="368">TechParts Inc <span class="text-xs text-slate-400 block" vid="369">ID: V-3301</span></td>
+                            <td class="px-6 py-4 text-slate-600" vid="370">TP-88821</td>
+                            <td class="px-6 py-4 text-right font-bold text-slate-900" vid="371">₹12,450.00</td>
+                            <td class="px-6 py-4 text-slate-600" vid="372">Nikhil S.</td>
+                            <td class="px-6 py-4 text-slate-600" vid="373">APPR024</td>
+                            <td class="px-6 py-4" vid="374">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-100 text-purple-800 border border-purple-200" vid="375">
+                                    Duplicate Match
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 text-center" vid="376">
+                                <button class="text-indigo-600 hover:text-indigo-900 font-medium" vid="377">Review</button>
+                            </td>
+                        </tr>
+                        
+                         
+                         <tr class="hover:bg-slate-50 transition-colors" vid="378">
+                            <td class="px-6 py-4 font-mono text-slate-500" vid="379">REC-9285</td>
+                            <td class="px-6 py-4 font-medium text-slate-900" vid="380">Consulting Grp <span class="text-xs text-slate-400 block" vid="381">ID: V-5502</span></td>
+                            <td class="px-6 py-4 text-slate-600" vid="382">INV-May-04</td>
+                            <td class="px-6 py-4 text-right font-bold text-slate-900" vid="383">₹8,200.00</td>
+                            <td class="px-6 py-4 text-slate-600" vid="384">Sakshi J.</td>
+                            <td class="px-6 py-4 text-slate-600" vid="385">APPR003</td>
+                            <td class="px-6 py-4" vid="386">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800 border border-yellow-200" vid="387">
+                                    Price Variance
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 text-center" vid="388">
+                                <button class="text-indigo-600 hover:text-indigo-900 font-medium" vid="389">Review</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="px-6 py-4 border-t border-slate-200 bg-slate-50 flex items-center justify-between" vid="390">
+                <p class="text-sm text-slate-500" vid="391">Showing <span class="font-medium text-slate-900" vid="392">1-5</span> of <span class="font-medium text-slate-900" vid="393">1,542</span> records</p>
+                <div class="flex gap-2" vid="394">
+                    <button class="px-3 py-1 border border-slate-300 rounded bg-white text-slate-400 hover:text-slate-600 disabled:opacity-50" disabled="" vid="395">Previous</button>
+                    <button class="px-3 py-1 border border-slate-300 rounded bg-white text-slate-700 hover:bg-slate-50 hover:text-indigo-600" vid="396">Next</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+
+</body></html>
