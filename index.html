@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>APMM 2026 — Audit Technology Presentation</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Project CSS -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/navigation.css">
+  <link rel="stylesheet" href="css/slides.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+
+  <style>
+    /* ── Page-level overrides ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg-dark, #050a0a);
+      color: #e2e8f0;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Ambient background glow ── */
+    .ambient-glow {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 60% 50% at 20% 10%, rgba(0,139,153,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 80% 80%, rgba(0,139,153,0.06) 0%, transparent 70%);
+    }
+
+    /* ── Content wrapper ── */
+    .hub-wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 4rem;
+    }
+
+    /* ── Header / hero area ── */
+    .hub-header {
+      text-align: center;
+      margin-bottom: 4rem;
+      padding-top: 2rem;
+    }
+
+    .hub-header .section-label {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--brand-teal, #008B99);
+      border: 1px solid rgba(0,139,153,0.3);
+      padding: 0.3rem 1rem;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+      background: rgba(0,139,153,0.06);
+    }
+
+    .hub-title {
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 0.75rem;
+      background: linear-gradient(135deg, #ffffff 0%, var(--brand-teal, #008B99) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hub-subtitle {
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: #94a3b8;
+      max-width: 540px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    .hub-year {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      color: var(--brand-teal, #008B99);
+    }
+
+    /* ── Divider ── */
+    .hub-divider {
+      width: 64px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--brand-teal, #008B99), transparent);
+      margin: 2rem auto 3rem;
+      border: none;
+    }
+
+    /* ── Section grid ── */
+    .section-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    /* ── Section card ── */
+    .section-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(160deg, rgba(255,255,255,0.03) 0%, rgba(0,0,0,0.15) 100%);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px;
+      padding: 1.75rem 1.5rem 1.5rem;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      overflow: hidden;
+    }
+
+    .section-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--card-accent, var(--brand-teal, #008B99));
+      opacity: 0.8;
+      border-radius: 16px 16px 0 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .section-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0,139,153,0.25);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.35), 0 0 30px rgba(0,139,153,0.08);
+    }
+
+    .section-card:hover::before {
+      opacity: 1;
+    }
+
+    /* ── Card internals ── */
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .card-number {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.3);
+      letter-spacing: 0.05em;
+    }
+
+    .app-card-badge {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.65rem;
+      border-radius: 6px;
+      background: rgba(0,139,153,0.12);
+      color: var(--brand-teal, #008B99);
+      border: 1px solid rgba(0,139,153,0.2);
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+      color: #f1f5f9;
+    }
+
+    .card-description {
+      font-size: 0.875rem;
+      color: #64748b;
+      line-height: 1.6;
+      flex-grow: 1;
+    }
+
+    .card-arrow {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 1.25rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--brand-teal, #008B99);
+      opacity: 0;
+      transform: translateX(-6px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .section-card:hover .card-arrow {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .card-arrow svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* ── Footer ── */
+    .hub-footer {
+      text-align: center;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .hub-footer p {
+      font-size: 0.75rem;
+      color: #475569;
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: 0.04em;
+    }
+
+    /* ── Entrance animations ── */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-in {
+      animation: fadeInUp 0.6s ease forwards;
+      opacity: 0;
+    }
+
+    .section-card:nth-child(1) { animation-delay: 0.10s; }
+    .section-card:nth-child(2) { animation-delay: 0.18s; }
+    .section-card:nth-child(3) { animation-delay: 0.26s; }
+    .section-card:nth-child(4) { animation-delay: 0.34s; }
+    .section-card:nth-child(5) { animation-delay: 0.42s; }
+    .section-card:nth-child(6) { animation-delay: 0.50s; }
+
+    /* ── Responsive ── */
+    @media (max-width: 720px) {
+      .section-grid {
+        grid-template-columns: 1fr;
+      }
+      .hub-wrapper {
+        padding: 2rem 1rem 3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient background -->
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <div class="hub-wrapper">
+
+    <!-- ── Header ── -->
+    <header class="hub-header">
+      <div class="section-label">APMM Technology Division</div>
+      <h1 class="hub-title">Audit Technology</h1>
+      <p class="hub-subtitle">
+        Year-end review and forward outlook for the
+        <span class="hub-year">2026</span> audit technology platform,
+        tools, and strategic roadmap.
+      </p>
+      <hr class="hub-divider">
+    </header>
+
+    <!-- ── Section Cards Grid ── -->
+    <nav class="section-grid" aria-label="Presentation sections">
+
+      <!-- 01 — Cover & Context Setting -->
+      <a href="pages/intro.html" class="section-card animate-in" style="--card-accent: #008B99;">
+        <div class="card-top">
+          <span class="card-number">01</span>
+          <span class="app-card-badge">Opening</span>
+        </div>
+        <h2 class="card-title">Cover &amp; Context Setting</h2>
+        <p class="card-description">
+          Mission framing, team overview, and the strategic context
+          driving audit technology decisions in 2026.
+        </p>
+        <span class="card-arrow">
+          Enter section
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </span>
+      </a>
+
+      <!-- 02 — Tools & Tech -->
+      <a href="pages/tools-tech.html" class="section-card animate-in" style="--card-accent: #00b4d8;">
+        <div class="card-top">
+          <span class="card-number">02</span>
+          <span class="app-card-badge">Core Stack</span>
+        </div>
+        <h2 class="card-title">Tools &amp; Tech</h2>
+        <p class="card-description">
+          Deep dive into the current audit technology stack — platforms,
+          integrations, and the analytics engine powering day-to-day operations.
+        </p>
+        <span class="card-arrow">
+          Enter section
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </span>
+      </a>
+
+      <!-- 03 — New Launches -->
+      <a href="pages/new-launches.html" class="section-card animate-in" style="--card-accent: #38bdf8;">
+        <div class="card-top">
+          <span class="card-number">03</span>
+          <span class="app-card-badge">Launches</span>
+        </div>
+        <h2 class="card-title">New Launches</h2>
+        <p class="card-description">
+          Recently shipped capabilities, feature rollouts, and newly
+          deployed tools that expand the audit platform footprint.
+        </p>
+        <span class="card-arrow">
+          Enter section
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </span>
+      </a>
+
+      <!-- 04 — Roadmap -->
+      <a href="pages/roadmap.html" class="section-card animate-in" style="--card-accent: #06b6d4;">
+        <div class="card-top">
+          <span class="card-number">04</span>
+          <span class="app-card-badge">Strategy</span>
+        </div>
+        <h2 class="card-title">Roadmap</h2>
+        <p class="card-description">
+          Forward-looking product and engineering roadmap — key milestones,
+          investment priorities, and the multi-quarter delivery timeline.
+        </p>
+        <span class="card-arrow">
+          Enter section
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </span>
+      </a>
+
+      <!-- 05 — Frictionless -->
+      <a href="pages/frictionless.html" class="section-card animate-in" style="--card-accent: #0ea5e9;">
+        <div class="card-top">
+          <span class="card-number">05</span>
+          <span class="app-card-badge">Initiative</span>
+        </div>
+        <h2 class="card-title">Frictionless</h2>
+        <p class="card-description">
+          The Frictionless initiative — reducing manual effort, automating
+          workflows, and streamlining the end-to-end audit experience.
+        </p>
+        <span class="card-arrow">
+          Enter section
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </span>
+      </a>
+
+      <!-- 06 — Closing -->
+      <a href="pages/closing.html" class="section-card animate-in" style="--card-accent: #7dd3fc;">
+        <div class="card-top">
+          <span class="card-number">06</span>
+          <span class="app-card-badge">Wrap-up</span>
+        </div>
+        <h2 class="card-title">Closing</h2>
+        <p class="card-description">
+          Key takeaways, acknowledgements, and the call to action that
+          ties together the 2026 audit technology vision.
+        </p>
+        <span class="card-arrow">
+          Enter section
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </span>
+      </a>
+
+    </nav>
+
+    <!-- ── Footer ── -->
+    <footer class="hub-footer">
+      <p>APMM 2026 &middot; Audit Technology &middot; Confidential</p>
+    </footer>
+
+  </div>
+
+</body>
+</html>

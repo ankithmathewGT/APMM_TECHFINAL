@@ -1,0 +1,249 @@
+/* =============================================================================
+   12. FEATURE: IM — Implementation Managers catalyst animation
+   Single Responsibility: Only handles IM catalyst styling
+   ============================================================================= */
+
+.im-stage {
+    position: relative;
+    width: 100%;
+    height: 400px;
+}
+.im-svg-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+    pointer-events: none;
+}
+
+/* --- People + Tool nodes --- */
+.im-pnode, .im-tnode {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 10;
+    opacity: 0;
+    transition: opacity 0.6s var(--ease-cinematic), transform 0.6s var(--ease-cinematic);
+}
+.im-pnode { transform: translate(-50%, -50%) translateX(-15px); }
+.im-tnode { transform: translate(-50%, -50%) translateX(15px); }
+.im-nodes-in .im-pnode,
+.im-nodes-in .im-tnode {
+    opacity: 1;
+    transform: translate(-50%, -50%) translateX(0);
+}
+.im-circ {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 6px;
+    transition: all 0.8s var(--ease-spring);
+}
+.im-nlabel {
+    font-size: 11px;
+    font-weight: 600;
+    color: #0A0A08;
+    white-space: nowrap;
+}
+
+/* --- Friction paths: work happens, but slow and crossed --- */
+.im-friction-group { opacity: 0; transition: opacity 0.8s var(--ease-cinematic); }
+.im-friction-on .im-friction-group { opacity: 1; }
+
+@keyframes im-slow-dash {
+    to { stroke-dashoffset: -40; }
+}
+.im-friction-line {
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-dasharray: 8 12;
+    opacity: 0.55;
+}
+.im-friction-on .im-friction-line {
+    animation: im-slow-dash 3s linear infinite;
+}
+
+/* Jitter on friction paths */
+@keyframes im-wobble {
+    0%, 100% { transform: translate(0, 0); }
+    20% { transform: translate(0, 1.5px); }
+    40% { transform: translate(0, -1px); }
+    60% { transform: translate(0, 1px); }
+    80% { transform: translate(0, -1.5px); }
+}
+.im-friction-on .im-friction-group {
+    animation: im-wobble 0.6s linear infinite;
+}
+
+/* Friction sparks at crossing points */
+@keyframes im-spark-blink {
+    0%, 100% { opacity: 0.8; r: 5; }
+    50% { opacity: 0.15; r: 3; }
+}
+.im-spark {
+    fill: #C44D30;
+    opacity: 0;
+}
+.im-friction-on .im-spark {
+    opacity: 0.7;
+    animation: im-spark-blink 1.1s ease-in-out infinite;
+}
+
+/* "Wrong tool" X indicators */
+.im-x-mark {
+    fill: none;
+    stroke: #C44D30;
+    stroke-width: 2;
+    stroke-linecap: round;
+    opacity: 0;
+}
+.im-friction-on .im-x-mark {
+    opacity: 0.5;
+}
+
+/* Friction fade-out */
+.im-friction-out .im-friction-group {
+    opacity: 0;
+    transition: opacity 1s var(--ease-cinematic);
+}
+
+/* --- IM catalyst node --- */
+.im-catalyst {
+    position: absolute;
+    left: 50%;
+    top: 2%;
+    transform: translate(-50%, 0) scale(0);
+    opacity: 0;
+    text-align: center;
+    z-index: 25;
+    transition: all 0.7s var(--ease-spring);
+}
+.im-catalyst-in {
+    transform: translate(-50%, 0) scale(1) !important;
+    opacity: 1 !important;
+}
+
+/* Catalyst ripple wave */
+@keyframes im-catalyst-wave {
+    0% { transform: translate(-50%, -50%) scale(0); opacity: 0.35; }
+    70% { opacity: 0.08; }
+    100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+}
+.im-wave-ring {
+    position: absolute;
+    left: 50%;
+    top: 12%;
+    width: 800px; height: 800px;
+    border-radius: 50%;
+    border: 2px solid #C44D30;
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 6;
+}
+.im-wave-ring.im-wave-go {
+    animation: im-catalyst-wave 1.8s var(--ease-cinematic) forwards;
+}
+.im-wave-ring:nth-child(2).im-wave-go {
+    animation-delay: 0.25s;
+    border-color: rgba(196,77,48,0.4);
+}
+.im-wave-ring:nth-child(3).im-wave-go {
+    animation-delay: 0.5s;
+    border-color: rgba(196,77,48,0.2);
+}
+
+/* --- Clean paths --- */
+.im-clean-group { opacity: 0; }
+.im-clean-on .im-clean-group {
+    opacity: 1;
+    transition: opacity 0.3s;
+}
+.im-clean-line {
+    fill: none;
+    stroke: #008B99;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-dasharray: 600;
+    stroke-dashoffset: 600;
+    transition: stroke-dashoffset 1s var(--ease-cinematic);
+}
+.im-clean-on .im-clean-line {
+    stroke-dashoffset: 0;
+}
+.im-clean-line.im-l2 { transition-delay: 0.2s; }
+.im-clean-line.im-l3 { transition-delay: 0.4s; }
+
+@keyframes im-fast-flow {
+    to { stroke-dashoffset: -24; }
+}
+.im-clean-line.im-flowing {
+    stroke-dasharray: 12 12 !important;
+    stroke-dashoffset: 0 !important;
+    animation: im-fast-flow 0.5s linear infinite !important;
+    transition: none !important;
+}
+
+/* Node glow in clean state */
+.im-clean-glow .im-pnode .im-circ {
+    box-shadow: 0 0 0 4px rgba(0,139,153,0.12), 0 2px 12px rgba(0,139,153,0.1);
+}
+.im-clean-glow .im-tnode .im-circ {
+    box-shadow: 0 0 0 4px rgba(0,139,153,0.12), 0 2px 12px rgba(0,139,153,0.1);
+}
+
+/* --- Status badges --- */
+.im-badge {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%) translateY(8px);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    padding: 5px 18px;
+    border-radius: 999px;
+    z-index: 15;
+    opacity: 0;
+    transition: all 0.7s var(--ease-cinematic);
+    pointer-events: none;
+    white-space: nowrap;
+}
+.im-badge.im-show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+.im-badge-friction {
+    bottom: 0;
+    color: #C44D30;
+    border: 1px dashed rgba(196,77,48,0.35);
+    background: rgba(196,77,48,0.04);
+}
+.im-badge-smooth {
+    bottom: 0;
+    color: #1A3C34;
+    border: 1px solid rgba(26,60,52,0.3);
+    background: rgba(26,60,52,0.06);
+}
+
+/* Annotation lines */
+.im-influence-line {
+    fill: none;
+    stroke: #C44D30;
+    stroke-width: 1;
+    stroke-dasharray: 4 4;
+    opacity: 0;
+    transition: opacity 0.8s var(--ease-cinematic);
+}
+.im-influence-on .im-influence-line {
+    opacity: 0.25;
+}
+@keyframes im-influence-flow {
+    to { stroke-dashoffset: -16; }
+}
+.im-influence-on .im-influence-line {
+    animation: im-influence-flow 2s linear infinite;
+}

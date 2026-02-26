@@ -1,0 +1,102 @@
+/* =============================================================================
+   14. FEATURE: Slide Effects — PV, WPA, FS, NPSG, Podcast Hub
+   Single Responsibility: Only handles per-slide special effect styling
+   ============================================================================= */
+
+/* NPSG before/after */
+.npsg-icon {
+    position: absolute; opacity: 0.4;
+    transition: all 1.5s var(--ease-cinematic);
+}
+.npsg-anim-active .npsg-icon {
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) scale(0.5) !important;
+    opacity: 0 !important;
+}
+.npsg-center-target {
+    opacity: 0;
+    transform: scale(0.9);
+    transition: all 0.8s var(--ease-cinematic);
+}
+.npsg-anim-active .npsg-center-target {
+    opacity: 1;
+    transform: scale(1);
+    transition-delay: 0.8s;
+}
+
+/* Paper Vault path animation */
+.pv-path {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    transition: stroke-dashoffset 1.5s linear;
+}
+.pv-anim-active .pv-path { stroke-dashoffset: 0; }
+.pv-node-ring {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    transition: stroke-dashoffset 0.4s ease;
+}
+.pv-node.active .pv-node-ring { stroke-dashoffset: 0; }
+.pv-check { opacity: 0; transform: scale(0); transition: all 0.3s var(--ease-spring); }
+.pv-node.active .pv-check { opacity: 1; transform: scale(1); transition-delay: 0.4s; }
+
+/* WPA auto-generation lines */
+.wpa-gen-line {
+    height: 8px;
+    background: #d1d5db;
+    border-radius: 4px;
+    transition: width 0.5s var(--ease-cinematic);
+}
+
+/* Podcast Hub text line dissolve */
+.ph-text-line {
+    height: 8px;
+    background: #0A0A08;
+    opacity: 0.6;
+    margin-bottom: 8px;
+    border-radius: 2px;
+    transition: all 1s var(--ease-cinematic);
+    transform-origin: left;
+}
+.ph-dissolve .ph-text-line {
+    filter: blur(4px);
+    transform: scaleX(0.5) translateX(100px);
+    opacity: 0;
+}
+
+/* FSCheck+ source convergence */
+.fs-source-tag {
+    position: absolute;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: rgba(255,255,255,0.6);
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: all 1.2s var(--ease-cinematic);
+}
+.fs-converged .fs-source-tag {
+    left: 50% !important;
+    top: 50% !important;
+    transform: translate(-50%, -50%) scale(0.6) !important;
+    opacity: 0 !important;
+}
+.fs-result-panel {
+    opacity: 0;
+    transform: translateX(20px);
+    transition: all 0.8s var(--ease-cinematic);
+}
+.fs-converged .fs-result-panel {
+    opacity: 1;
+    transform: translateX(0);
+    transition-delay: 0.8s;
+}
+.fs-scan-glow {
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(0,194,204,0) 0%, rgba(0,194,204,0.15) 100%);
+    opacity: 0;
+    transition: opacity 0.6s;
+}
+.fs-converged .fs-scan-glow { opacity: 1; transition-delay: 0.5s; }

@@ -1,0 +1,101 @@
+/* =============================================================================
+   6. COMPONENTS — Shared UI: cards, badges, panels, video frames
+   Single Responsibility: Only handles reusable UI component styling
+   ============================================================================= */
+
+.section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+.glass-panel {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.grid-cell {
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.3s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+.grid-cell:hover { transform: translateY(-2px); border-color: rgba(255,255,255,0.12); }
+
+.app-card-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.05em;
+}
+
+/* Grid backgrounds */
+.grid-bg {
+    position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background-image: linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px);
+    background-size: 40px 40px;
+}
+.grid-bg-light {
+    position: absolute; inset: 0; z-index: 0; opacity: 0.06; pointer-events: none;
+    background-image: linear-gradient(rgba(0,0,0,0.3) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(0,0,0,0.3) 1px, transparent 1px);
+    background-size: 40px 40px;
+}
+
+/* Video placeholder */
+.video-frame {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+}
+.video-frame .browser-bar {
+    height: 32px;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    gap: 6px;
+}
+.video-frame .dot { width: 8px; height: 8px; border-radius: 50%; }
+
+/* Pillar styles for closing */
+.pillar {
+    border-radius: 12px;
+    padding: 32px 24px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 280px;
+}
+.pillar-glow {
+    position: absolute; inset: 0; opacity: 0.1; filter: blur(40px); z-index: -1;
+}
+
+/* Intersection badges */
+.intersection-badge {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.05em;
+    color: rgba(255,255,255,0.7);
+    backdrop-filter: blur(4px);
+    white-space: nowrap;
+}

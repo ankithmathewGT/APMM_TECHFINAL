@@ -1,0 +1,24 @@
+/* =============================================================================
+   1. DESIGN TOKENS — CSS custom properties, theming constants
+   Single Responsibility: Only defines design variables, no visual rules
+   ============================================================================= */
+
+:root {
+    --bg-dark: #050a0a;
+    --bg-card: #0f1616;
+    --bg-light: #FAFAF8;
+    --text-primary: #ffffff;
+    --text-secondary: #8899a6;
+    --text-dark: #0A0A08;
+
+    --brand-green: #1A3C34;
+    --brand-teal: #008B99;
+    --brand-orange: #C44D30;
+    --brand-amber: #E8A020;
+    --brand-cyan: #00C2CC;
+    --brand-purple: #7B5EA7;
+
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-cinematic: cubic-bezier(0.19, 1, 0.22, 1);
+    --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+}

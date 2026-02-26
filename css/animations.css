@@ -1,0 +1,57 @@
+/* =============================================================================
+   7. ANIMATION SYSTEM — Entrance effects, keyframes, timing
+   Single Responsibility: Only handles animation definitions
+   ============================================================================= */
+
+/* Fade-up entrance */
+.fade-up { opacity: 0; transform: translateY(20px); transition: all 0.8s var(--ease-cinematic); }
+.fade-up.show { opacity: 1; transform: translateY(0); }
+.fade-up.d1 { transition-delay: 100ms; }
+.fade-up.d2 { transition-delay: 200ms; }
+.fade-up.d3 { transition-delay: 300ms; }
+.fade-up.d4 { transition-delay: 400ms; }
+.fade-up.d5 { transition-delay: 500ms; }
+
+.scale-in { opacity: 0; transform: scale(0.9); transition: all 0.6s var(--ease-spring); }
+.scale-in.show { opacity: 1; transform: scale(1); }
+
+/* Toolbox build animation */
+@keyframes pulse-subtle { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
+.pulse-subtle { animation: pulse-subtle 3s ease-in-out infinite; }
+
+/* Bar chart animation */
+@keyframes grow-bar { from { width: 0; } }
+.bar-animate { animation: grow-bar 1.2s var(--ease-out-expo) forwards; }
+
+/* Scan line for ControlSight */
+@keyframes scan-sweep { 0% { top: -2px; } 100% { top: 100%; } }
+.scan-line-anim {
+    position: absolute; left: 0; width: 100%; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--brand-amber), transparent);
+    animation: scan-sweep 3s ease-in-out infinite;
+    z-index: 20;
+}
+
+/* Data stream for ControlSight */
+@keyframes stream-flow { 0% { transform: translateX(-100%); opacity: 0; } 20% { opacity: 0.5; } 80% { opacity: 0.5; } 100% { transform: translateX(200%); opacity: 0; } }
+.data-stream {
+    position: absolute; left: 0; height: 1px; width: 40%;
+    background: linear-gradient(90deg, transparent, var(--brand-teal), transparent);
+    animation: stream-flow 4s linear infinite;
+}
+
+/* X-Ray scan */
+@keyframes xray-scan { 0% { left: -30%; } 100% { left: 100%; } }
+.xray-beam {
+    position: absolute; top: 0; width: 30%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0,194,204,0.15), transparent);
+    animation: xray-scan 4s ease-in-out infinite;
+    z-index: 5;
+}
+
+/* Podcast waveform */
+@keyframes wave-pulse { 0%, 100% { height: 20%; } 50% { height: var(--h); } }
+.wave-bar {
+    width: 3px; border-radius: 3px; background: var(--brand-orange);
+    animation: wave-pulse 1.5s ease-in-out infinite;
+}

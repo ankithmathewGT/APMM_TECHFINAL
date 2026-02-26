@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APMM 2026 — Cover & Context</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/tokens.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/navigation.css">
+    <link rel="stylesheet" href="../css/slides.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link rel="stylesheet" href="../css/features/context.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <div id="sidebar">
+        <div id="sidebar-header">
+            <div>
+                <div class="font-bold text-sm tracking-tight">APMM 2026</div>
+                <div class="font-mono text-[10px] text-[#008B99] mt-1">27–28 FEB 2026</div>
+            </div>
+            <div id="sidebar-close" class="w-8 h-8 flex items-center justify-center cursor-pointer rounded hover:bg-white/5 text-white/40 hover:text-white transition-all">✕</div>
+        </div>
+        <div id="sidebar-nav"></div>
+    </div>
+
+    <!-- Topbar -->
+    <div id="topbar">
+        <div class="flex items-center gap-4">
+            <div id="menu-btn"><span></span><span></span><span></span></div>
+            <div class="font-bold text-sm tracking-tight">APMM 2026</div>
+        </div>
+        <div id="current-section" class="font-mono text-[11px] text-[#008B99] tracking-widest"></div>
+        <div id="slide-counter"></div>
+    </div>
+
+    <!-- Slide Container -->
+    <div id="slide-container">
+
+        <!-- Slide 1: Cover -->
+        <div class="slide slide-dark active" data-section="Cover" data-label="Cover">
+            <div class="grid-bg"></div>
+            <div class="wave-grid-cover" id="cover-wave-grid"></div>
+            <div class="text-center relative z-10 max-w-4xl">
+                <div class="section-label text-[#008B99] mb-8 fade-up">APMM 2026 — 27 &amp; 28 February 2026</div>
+                <h1 class="text-5xl md:text-7xl lg:text-8xl font-medium tracking-tight leading-[0.9] fade-up d1">
+                    Audit<br>Technology
+                </h1>
+                <p class="text-xl md:text-2xl text-white/40 mt-8 font-light fade-up d2">
+                    Tools of Today, What's Coming<br>&amp; Making the Most of It
+                </p>
+                <div class="mt-12 font-mono text-[10px] text-white/20 tracking-widest fade-up d3">PART 1</div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Context Setting -->
+        <div class="slide slide-dark" data-section="1. Context Setting" data-label="The Role of Technology">
+            <div class="grid-bg"></div>
+            <canvas id="context-nodes-canvas" class="context-node-canvas"></canvas>
+            <div class="text-center max-w-4xl relative z-10">
+                <div class="section-label text-[#008B99] mb-12 fade-up">[01 — Context Setting]</div>
+                <h2 class="text-4xl md:text-6xl lg:text-7xl font-medium tracking-tight leading-[0.9] fade-up d1">
+                    What role does<br><span class="text-white/40">technology play</span><br>in our audit?
+                </h2>
+                <p class="text-lg text-white/30 mt-10 fade-up d2">Setting the foundation for everything that follows.</p>
+            </div>
+        </div>
+
+        <!-- Section Navigation -->
+        <div style="position:fixed;bottom:56px;left:0;right:0;z-index:800;background:rgba(5,10,10,0.9);border-top:1px solid rgba(255,255,255,0.05);padding:8px 24px;display:flex;gap:8px;justify-content:center;align-items:center;">
+            <a href="../index.html" class="nav-btn" style="text-decoration:none;">HOME</a>
+            <span class="nav-btn" style="opacity:1;border-color:rgba(0,139,153,0.5);color:#008B99;">INTRO</span>
+            <a href="tools-tech.html" class="nav-btn" style="text-decoration:none;">TOOLS & TECH</a>
+            <a href="new-launches.html" class="nav-btn" style="text-decoration:none;">NEW LAUNCHES</a>
+            <a href="roadmap.html" class="nav-btn" style="text-decoration:none;">ROADMAP</a>
+            <a href="frictionless.html" class="nav-btn" style="text-decoration:none;">FRICTIONLESS</a>
+            <a href="closing.html" class="nav-btn" style="text-decoration:none;">CLOSING</a>
+        </div>
+
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div id="bottom-nav">
+        <button class="nav-btn" id="prev-btn" disabled>← PREV</button>
+        <div id="progress-bar" class="flex-1 mx-6 h-1 bg-white/5 rounded-full overflow-hidden"><div id="progress-fill" class="h-full bg-[#008B99] rounded-full transition-all duration-500"></div></div>
+        <button class="nav-btn" id="next-btn">NEXT →</button>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../js/event-bus.js"></script>
+    <script src="../js/engine.js"></script>
+    <script src="../js/animation-controller.js"></script>
+    <script src="../js/substep-manager.js"></script>
+    <script src="../js/bootstrap.js"></script>
+    <script src="../js/features/context-particles.js"></script>
+    <script src="../js/features/cover-wave.js"></script>
+
+</body>
+</html>

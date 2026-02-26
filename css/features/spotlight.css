@@ -1,0 +1,103 @@
+/* =============================================================================
+   15. FEATURE: Spotlight — Command palette overlay
+   Single Responsibility: Only handles spotlight/command palette UI
+   ============================================================================= */
+
+#spotlight-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 9999;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 18vh;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+#spotlight-overlay.open {
+    opacity: 1;
+    pointer-events: all;
+}
+#spotlight-box {
+    background: #18181B;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    width: 560px;
+    max-width: 92vw;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+    overflow: hidden;
+    transform: scale(0.96) translateY(-8px);
+    transition: transform 0.25s cubic-bezier(0.19,1,0.22,1);
+}
+#spotlight-overlay.open #spotlight-box {
+    transform: scale(1) translateY(0);
+}
+#spotlight-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+#spotlight-header svg { opacity: 0.4; flex-shrink: 0; }
+#spotlight-header span {
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    color: rgba(255,255,255,0.5);
+}
+#spotlight-header kbd {
+    margin-left: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 5px;
+    padding: 3px 7px;
+    color: rgba(255,255,255,0.35);
+}
+.spotlight-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 20px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+.spotlight-item:hover, .spotlight-item.focused {
+    background: rgba(255,255,255,0.05);
+}
+.spotlight-key {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--teal);
+    color: white;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.spotlight-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: rgba(255,255,255,0.85);
+    font-weight: 500;
+}
+.spotlight-sublabel {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: rgba(255,255,255,0.3);
+    margin-left: auto;
+}
+.spotlight-list {
+    padding: 8px 0;
+    max-height: 50vh;
+    overflow-y: auto;
+}
