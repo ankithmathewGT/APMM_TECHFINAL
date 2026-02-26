@@ -2,32 +2,80 @@
 
 ## Project Overview
 
-A static HTML/CSS/JS slide presentation for the APMM 2026 Audit Technology event. Covers year-end review and forward outlook for the audit technology platform, tools, and strategic roadmap.
+An interactive, cinematic presentation platform for the APMM 2026 Audit Technology Division event (27–28 Feb 2026). It functions as a digital year-end review and forward outlook, covering the current audit technology stack, recent AI-powered tool launches (GenMobius, ControlSight, X-Ray), strategic roadmaps, and workflow automation initiatives ("Frictionless").
+
+The app goes beyond a basic slideshow — it includes animated transitions, a spotlight search palette, a simulated AI chat interface, a 3D card-stack UI, ambient particle effects, and embedded video demos.
 
 ## Structure
 
-- `index.html` — Home/landing page with section overview cards
-- `pages/` — Individual section pages (intro, tools-tech, new-launches, roadmap, frictionless, closing)
-- `css/` — Modular stylesheets (tokens, base, layout, navigation, slides, components, animations, feature-specific)
-- `js/` — Slide engine and feature modules (engine, bootstrap, animation-controller, substep-manager, event-bus, features/)
-- `build-pages.js` — Build-time utility to extract slides from the monolith HTML into section subpages
-- `Audit_Toolbox_HTML_v10_SOLID_1.html` — Source monolith HTML file used by the build script
-- `assets/logos/` — Tool/app logo images (PNG) used in the tech stack grid and tool slides
-- `assets/videos/` — Feature demo videos (MP4/MOV) for Audit Suite, Control Sight, and X-Ray
-- `assets/dashboards/` — Interactive dashboard HTML embeds (P2P dashboard for CLEARR Insights)
+```
+index.html                  — Hub / table-of-contents landing page
+pages/                      — Section sub-pages
+  intro.html                  – Opening / cover slides
+  tools-tech.html             – Audit tool stack & tech grid
+  new-launches.html           – Recent product launches
+  roadmap.html                – Strategic delivery roadmap
+  frictionless.html           – Workflow automation initiative
+  closing.html                – Wrap-up slides
+css/
+  tokens.css                  – Design tokens (colors, easings, variables)
+  base.css                    – Global resets and typography
+  layout.css                  – Page layout scaffolding
+  navigation.css              – Top bar, sidebar, bottom nav
+  slides.css                  – Slide container and transitions
+  components.css              – Reusable UI components
+  animations.css              – Keyframe animations
+  features/                   – Scoped styles per interactive feature
+    techgrid.css, genmobius.css, tsa.css, slide-effects.css,
+    carousel.css, context.css, ada-packs.css, atb-deck.css, im.css,
+    spotlight.css
+js/
+  engine.js                   – Core slide navigation, keyboard controls, sidebar
+  bootstrap.js                – Composition root / wiring layer
+  animation-controller.js     – Orchestrates slide enter/exit animations
+  substep-manager.js          – Multi-step interactions within a single slide
+  event-bus.js                – Lightweight pub/sub for decoupled messaging
+  features/                   – Per-feature interactive modules
+    spotlight.js              – Command-palette search navigation
+    genmobius.js              – AI chat simulation (streaming text)
+    cover-wave.js             – Ambient wave animation
+    carousel.js               – Image/content carousel
+    ada-packs.js              – ADA packs interactive grid
+    atb-deck.js               – 3D card-stack flip UI
+    context-particles.js      – Ambient particle effects
+assets/
+  logos/                      – Tool and product logo PNGs
+  videos/                     – Feature demo videos (MP4/MOV)
+  dashboards/                 – Embedded dashboard HTML (e.g. P2P dashboard)
+build-pages.js                – Build-time script to extract slides from a monolith HTML source
+```
 
 ## Tech Stack
 
-- Pure static HTML/CSS/JS (no backend)
-- Tailwind CSS via CDN
-- Google Fonts (Inter, JetBrains Mono)
-- Node.js `serve` package for local development server
+- Pure static HTML / CSS / JavaScript (no framework, no backend)
+- Tailwind CSS via CDN (versioned at `3.4.17` on section pages; unversioned on `index.html`)
+- Google Fonts: Inter (body), JetBrains Mono (code/UI accents)
+- Node.js used only for the dev server and the build utility
 
-## Workflow
+## Build & Run
 
-- **Start application**: `npx serve . -l 5000 --no-clipboard` (port 5000, webview)
+**Install dependencies** (first time only):
+```
+npm install
+```
+
+**Start the development server** (serves the site on port 5000):
+```
+npx serve . -l 5000 --no-clipboard
+```
+
+**Rebuild section pages from the monolith** (requires the source file `Audit_Toolbox_HTML_v10_SOLID_1.html` in the project root — not currently in the repo):
+```
+node build-pages.js
+```
 
 ## Deployment
 
-- Target: Static site
-- Public directory: `.` (root)
+- Type: Static site
+- Build command: *(none — pre-built)*
+- Public directory: `.` (project root)
