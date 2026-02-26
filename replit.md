@@ -76,6 +76,7 @@ node build-pages.js
 
 ## Deployment
 
-- Type: Static site
+- Target: `static`
 - Build command: *(none — pre-built)*
 - Public directory: `.` (project root)
+- No run command needed — Replit serves static files directly in production
